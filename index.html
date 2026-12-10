@@ -314,6 +314,14 @@ body.fs{overflow:hidden}
 @media (max-width:380px){.guide{gap:4px} .guide .gs{font-size:13px;padding:4px 7px;gap:4px}}
 @media (max-width:340px){.guide .arr{display:none} .guide .gs{font-size:12px;padding:4px 5px}}
 @media (prefers-reduced-motion:reduce){.guide .gs.now,.to-btn.pick-me{animation:none}}
+/* ── v57: 방향 보기 (휴대폰이 동서남북 어느 쪽을 향하는지. 내 위치는 아님) ── */
+.cmp{position:absolute;left:8px;bottom:8px;z-index:3}
+.cmp-btn{border:0;border-radius:999px;min-height:44px;padding:0 14px;background:rgba(22,32,45,.8);color:#fff;font-weight:800;font-size:14px;cursor:pointer}
+.cmp-card{display:flex;flex-direction:column;align-items:center;gap:0;padding:4px 6px 5px;border:0;border-radius:12px;background:rgba(255,255,255,.94);box-shadow:0 2px 8px rgba(0,0,0,.22);cursor:pointer;color:#16202d;font-family:var(--body)}
+.scene .cmp svg,.stage.compact .scene .cmp svg{display:block;width:84px!important;height:84px!important;min-width:0!important;max-height:none!important;flex:none!important;touch-action:auto;cursor:pointer}
+.cmp-card b{font-size:14px;line-height:1.2} .cmp-card small{font-size:10px;color:#586377;line-height:1.2}
+.cmp-msg{display:block;max-width:220px;padding:8px 10px;border-radius:10px;background:rgba(22,32,45,.88);color:#fff;font-size:12px;font-weight:700;line-height:1.4}
+.stage.compact .scene .cmp svg{width:66px!important;height:66px!important}
 </style>
 
 <div class="wrap">
@@ -956,7 +964,7 @@ function render(){
   $("scene").innerHTML= half
     ? half.map(h=>{FS=[{...h,op:1},...focusSpec(fk).filter(s=>s.op<1&&s.x1>=h.x0&&s.x0<=h.x1)];return `<p class="half-cap">${h.cap}</p>`+scene(steps)}).join("")
     : scene(steps);
-  $("scene").insertAdjacentHTML("beforeend",`<button type="button" class="pz-reset"${state.zr?"":" hidden"}>↺ 원래대로</button><button type="button" class="fs-float" aria-label="지도를 전체화면으로 크게 보기">⛶ 전체화면</button>`); PTR.clear(); PZ=null;
+  $("scene").insertAdjacentHTML("beforeend",`<button type="button" class="pz-reset"${state.zr?"":" hidden"}>↺ 원래대로</button><button type="button" class="fs-float" aria-label="지도를 전체화면으로 크게 보기">⛶ 전체화면</button>`+cmpHTML()); PTR.clear(); PZ=null;
   if(state.view==="part"){
     const i=RING.indexOf(fk),pv=RING[i-1],nx=RING[i+1];
     $("scene").insertAdjacentHTML("beforeend",
@@ -1063,7 +1071,43 @@ $("scene").addEventListener("wheel",e=>{   /* PC: Ctrl+휠(노트북 두 손가�
   const svg=e.target.closest("svg"); if(!svg||!e.ctrlKey)return; e.preventDefault();
   const v0=vbOf(svg); place(svg,v0,toSvg(svg,v0,e.clientX,e.clientY),e.clientX,e.clientY,v0.w*Math.exp(e.deltaY*0.004));
 },{passive:false});
-$("scene").addEventListener("click",e=>{ if(e.target.closest(".pz-reset")) pzReset(); if(e.target.closest(".fs-float")) setFs(true); });
+$("scene").addEventListener("click",e=>{ if(e.target.closest(".pz-reset")) pzReset(); if(e.target.closest(".fs-float")) setFs(true); if(e.target.closest(".cmp-btn")) cmpStart(); else if(e.target.closest(".cmp-card")) cmpStop(); });
+/* ── v57: 방향 보기 — 휴대폰 나침반(방향 센서)으로 지금 휴대폰 윗부분이 동서남북 어느 쪽을 향하는지 보여 줌. 내 위치는 알려 주지 않음.
+   작은 그림은 위성사진처럼 위가 북쪽(5북), 아래가 남쪽(5남). 건물이 정북에서 돌아가 있으면 MAP_UP(도)만 고치면 됨 (위성사진 기준 0으로 둠, 실측 아님) ── */
+const MAP_UP=0;
+const CMP={ok:matchMedia("(pointer: coarse)").matches&&"DeviceOrientationEvent" in window,on:false,h:null,abs:false,msg:null,t:0};
+const DIR8=["북","북동","동","남동","남","남서","서","북서"];
+function cmpHTML(){
+  if(CMP.msg) return `<div class="cmp"><span class="cmp-msg" role="status">${CMP.msg}</span></div>`;
+  if(!CMP.ok) return "";
+  if(!CMP.on) return `<div class="cmp"><button type="button" class="cmp-btn" aria-label="휴대폰이 향한 방향(동서남북) 보기">🧭 방향 보기</button></div>`;
+  const h=CMP.h, r=h==null?0:h-MAP_UP, lb=(t,a,d)=>{const q=(a-MAP_UP)*Math.PI/180;return `<text x="${(Math.sin(q)*d).toFixed(1)}" y="${(-Math.cos(q)*d+5).toFixed(1)}" text-anchor="middle" font-size="14" font-weight="800" fill="${t==="북"?"#d93025":"#16202d"}">${t}</text>`};
+  const ring=`<rect x="-21" y="-21" width="42" height="7" fill="#cfd6e0" stroke="#8b9097"/><rect x="-21" y="14" width="42" height="7" fill="#cfd6e0" stroke="#8b9097"/><rect x="-21" y="-14" width="7" height="28" fill="#cfd6e0" stroke="#8b9097"/><rect x="14" y="-14" width="7" height="28" fill="#cfd6e0" stroke="#8b9097"/>`;
+  const arrow=h==null?"":`<g transform="rotate(${r.toFixed(0)})"><polygon points="0,-31 9,-5 0,-10 -9,-5" fill="#1f8e55" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></g>`;
+  return `<div class="cmp"><button type="button" class="cmp-card" aria-label="${h==null?"방향 찾는 중":`휴대폰이 ${DIR8[Math.round(h/45)%8]}쪽을 향함`}. 누르면 끄기"><svg viewBox="-50 -50 100 100" aria-hidden="true">${ring}${lb("북",0,38)}${lb("동",90,38)}${lb("남",180,38)}${lb("서",270,38)}${arrow}<circle r="3" fill="#16202d"/></svg><b>${h==null?"방향 찾는 중…":`${DIR8[Math.round(h/45)%8]}쪽`}</b><small>휴대폰이 향한 쪽</small></button></div>`;
+}
+function cmpPaint(){ const el=$("scene").querySelector(".cmp"), html=cmpHTML(); if(el) el.outerHTML=html; else if(html) $("scene").insertAdjacentHTML("beforeend",html); }
+function cmpFail(m){ CMP.msg=m; cmpPaint(); clearTimeout(CMP.mt); CMP.mt=setTimeout(()=>{CMP.msg=null;cmpPaint()},4000); }
+function cmpEv(e){
+  let h=null;
+  if(typeof e.webkitCompassHeading==="number"&&!isNaN(e.webkitCompassHeading)) h=e.webkitCompassHeading;   /* 아이폰: 북쪽 0도, 시계 방향 */
+  else if(e.alpha!=null&&(e.type==="deviceorientationabsolute"||e.absolute)){ if(e.type==="deviceorientation"&&CMP.abs)return; h=360-e.alpha; }   /* 안드로이드: alpha는 반시계 방향 */
+  if(h==null)return;
+  if(e.type==="deviceorientationabsolute") CMP.abs=true;
+  const so=(screen.orientation&&screen.orientation.angle)||window.orientation||0;   /* 화면을 가로로 돌렸을 때 보정 */
+  h=((h+so)%360+360)%360;
+  if(CMP.h!=null&&Math.abs(((h-CMP.h+540)%360)-180)<2)return;
+  CMP.h=h; cmpPaint();
+}
+function cmpStop(){ CMP.on=false; CMP.h=null; clearTimeout(CMP.t); window.removeEventListener("deviceorientationabsolute",cmpEv); window.removeEventListener("deviceorientation",cmpEv); cmpPaint(); }
+async function cmpStart(){
+  if(!window.isSecureContext){ cmpFail("이 주소에서는 방향 센서를 쓸 수 없어요"); return; }
+  try{ if(typeof DeviceOrientationEvent.requestPermission==="function"){ const r=await DeviceOrientationEvent.requestPermission(); if(r!=="granted"){ cmpFail("방향 권한이 허용되지 않았어요"); return; } } }   /* 아이폰은 누를 때 권한을 물어봄 */
+  catch(_){ cmpFail("방향 권한을 받을 수 없어요"); return; }
+  CMP.on=true; CMP.h=null; CMP.abs=false;
+  window.addEventListener("deviceorientationabsolute",cmpEv); window.addEventListener("deviceorientation",cmpEv); cmpPaint();
+  clearTimeout(CMP.t); CMP.t=setTimeout(()=>{ if(CMP.on&&CMP.h==null){ cmpStop(); cmpFail("방향 센서 값을 받지 못했어요. 휴대폰 브라우저에서 공개 홈페이지 주소로 열어 주세요"); } },3000);
+}
 
 
 /* ── 메인 위성사진 ↔ 구역 길잡이 전환 ── */
