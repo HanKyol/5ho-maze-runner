@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!doctype html>
 <!-- 5그와트 길잡이 © 2026 제작 한결 · 무단 복제·배포 금지 --><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>5그와트 길잡이 v66</title>
+<title>5그와트 길잡이 v67</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -327,7 +327,7 @@ body.fs{overflow:hidden}
 <div class="wrap">
   <header class="head">
     <div class="brand">
-      <h1>5그와트 <span class="x2">길잡이</span> <span class="proto" title="현재 버전">v66</span></h1>
+      <h1>5그와트 <span class="x2">길잡이</span> <span class="proto" title="현재 버전">v67</span></h1>
       <p>출발할 입구를 누르고 도착지를 고르면, 입체 모형 위에 가는 길을 그려 줍니다.</p>
     </div>
     <span class="tag">초안 · 호실 범위는 예시</span>
@@ -425,7 +425,7 @@ body.fs{overflow:hidden}
   </div>
 
   <footer class="foot">
-    <span>창의융합세미나 프로젝트 A · v66 (2026-12-16)</span>
+    <span>창의융합세미나 프로젝트 A · v67 (2026-12-16)</span>
     <span>호실 범위는 예시이며 현장에서 확인한 값으로 바꿔 써야 합니다.</span>
     <span class="copy">© 2026 제작 한결 · 무단 복제·배포 금지</span>
   </footer>
@@ -1327,7 +1327,11 @@ const PANOS={   /* v60. pos=평면 위치(지도 그림 좌표, 추정), hd=사�
   N2_W2:{ z:1, g:"5남 1층 (5서 쪽)", name:"5남 1층 복도 (5서 쪽) ②", sub:"5남 135B호 앞", fl:"1층", pos:[4.4,1.5], hd:270, src:"rv/N2_W2.jpg", yaw0:0,
     pois:[], links:[{lon:-172,lat:-14,label:"5남 X자 계단 쪽으로",to:"N2_W1",face:180},{lon:0,lat:-14,label:"5서 쪽으로",to:"BlowL1",face:50}] },
   BlowL1:{ z:1, g:"5남 1층 (5서 쪽)", name:"5서 X자 계단 앞", sub:"1층 · 5남 쪽", fl:"1층", pos:[1.6,1.9], hd:309, src:"rv/BlowL1.jpg", yaw0:50,   /* 50° = 5서 X자 계단, 141° = 5남 복도 */
-    pois:[{t:"5서 X자 계단",lon:50,lat:10}], links:[{lon:141,lat:-14,label:"5남 쪽으로",to:"N2_W2",face:180},{lon:50,lat:-6,label:"5서 X자 계단 올라가기",to:null,k:"up"}] },
+    pois:[{t:"5서 X자 계단",lon:50,lat:10}], links:[{lon:141,lat:-14,label:"5남 쪽으로",to:"N2_W2",face:180},{lon:50,lat:-10,label:"5서 X자 계단 쪽으로",to:"BlowF1",face:2}] },
+  BlowF1:{ z:1, g:"5서 X자 계단", name:"5서 X자 계단 1층 (5남 쪽)", sub:"계단 바로 앞", fl:"1층", pos:[1.5,3.0], hd:0, src:"rv/BlowF1.jpg", yaw0:2,   /* v67. 2° = 올라가는 계단, −159° 문 = BlowL1 쪽 */
+    pois:[], links:[{lon:2,lat:-8,label:"1.5층으로 올라가기",to:"BL15",face:13,k:"up"},{lon:-159,lat:-14,label:"5남 복도 쪽으로",to:"BlowL1",face:141}] },
+  BL15:{ z:1.5, g:"5서 X자 계단", name:"5서 X자 계단 1.5층", sub:"반층 참", fl:"1.5층", pos:[1.5,5.0], hd:347, src:"rv/BL15.jpg", yaw0:13,   /* v67. 13° 올라감(정면) / −138° 올라감 / −172° 내려감 = 올라온 계단 / 141° 내려감 */
+    pois:[], links:[{lon:-172,lat:-14,label:"1층으로 내려가기 (올라온 계단)",to:"BlowF1",face:180,k:"down"},{lon:13,lat:-8,label:"2층으로 올라가기 (정면)",to:null,k:"up"},{lon:-138,lat:-8,label:"2층으로 올라가기 (왼쪽 뒤)",to:null,k:"up"},{lon:141,lat:-14,label:"1층으로 내려가기 (오른쪽 뒤)",to:null,k:"down"}] },
   A175:{ z:1.75, g:"5남 X자 계단", name:"5남 X자 계단 1.75층", sub:"2층(중앙 출입구 쪽)으로 올라가는 중", fl:"1.75층", pos:[11.7,2.3], hd:77, src:"rv/A175.jpg", yaw0:13,
     pois:[], links:[{lon:180,lat:-20,label:"1.5층으로 내려가기",to:"AL1",face:0,k:"down"},{lon:13,lat:-6,label:"2층으로",to:"AupB1",face:14,k:"up"}] },
   AupB1:{ z:2, g:"5남 X자 계단", name:"5남 2층", sub:"X자 계단 위 · 중앙 출입구 쪽", fl:"2층", pos:[12.9,2.2], hd:76, src:"rv/AupB1.jpg", yaw0:14,
