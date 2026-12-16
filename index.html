@@ -355,7 +355,7 @@ body.fs{overflow:hidden}
             <g class="ent-btn" role="button" tabindex="0" data-ent="ENT_S" aria-label="5남 가운데 입구 (시계탑)에서 출발" transform="translate(600,452)"><circle class="ring" r="24"/><circle class="dot" r="14"/><text class="num" y="6">1</text></g>
             <g class="ent-btn" role="button" tabindex="0" data-ent="ENT_SE" aria-label="5동 남쪽 입구에서 출발" transform="translate(788,342)"><circle class="ring" r="24"/><circle class="dot" r="14"/><text class="num" y="6">2</text></g>
             <g class="ent-btn" role="button" tabindex="0" data-ent="ENT_E" aria-label="5동 가운데 입구에서 출발" transform="translate(786,262)"><circle class="ring" r="24"/><circle class="dot" r="14"/><text class="num" y="6">3</text></g>
-            <g class="ent-btn" role="button" tabindex="0" data-ent="ENT_NE" aria-label="5동 북쪽 모서리 입구에서 출발" transform="translate(782,108)"><circle class="ring" r="24"/><circle class="dot" r="14"/><text class="num" y="6">4</text></g>
+            <g class="ent-btn" role="button" tabindex="0" data-ent="ENT_NE" aria-label="5북 출입구에서 출발" transform="translate(782,108)"><circle class="ring" r="24"/><circle class="dot" r="14"/><text class="num" y="6">4</text></g>
           </g>
         </svg>
       </div>
@@ -364,7 +364,7 @@ body.fs{overflow:hidden}
       <button type="button" class="enter-btn ent" data-ent="ENT_S"><i>1</i>5남 가운데 입구<span>시계탑 아래</span></button>
       <button type="button" class="enter-btn ent" data-ent="ENT_SE"><i>2</i>5동 남쪽 입구<span>5남·5동 꼭짓점 계단 옆</span></button>
       <button type="button" class="enter-btn ent" data-ent="ENT_E"><i>3</i>5동 가운데 입구<span>5동 한가운데</span></button>
-      <button type="button" class="enter-btn ent" data-ent="ENT_NE"><i>4</i>5동 북쪽 모서리 입구<span>엘리베이터 쪽</span></button>
+      <button type="button" class="enter-btn ent" data-ent="ENT_NE"><i>4</i>5북 출입구<span>엘리베이터 쪽</span></button>
     </div>
     <div class="sat-cap"><span>위성사진 출처: 네이버 지도 (수업용 캡처)</span><span>초록 번호: 입구 4곳(출발지) · 5서 ↔ 5북 통로 없음 · 엘리베이터는 5동·5북 모서리에 1대</span></div>
   </section>
@@ -427,6 +427,66 @@ body.fs{overflow:hidden}
     <span>호실 범위는 예시이며 현장에서 확인한 값으로 바꿔 써야 합니다.</span>
     <span class="copy">© 2026 제작 한결 · 무단 복제·배포 금지</span>
   </footer>
+</div>
+
+<!-- ── v58: 로드뷰 (360 사진). 사진은 rv/ 폴더에 따로 두고 볼 때만 불러옴 ── -->
+<style>
+.rv-btn{position:absolute;left:8px;top:8px;z-index:3;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 16px 0 10px;border:0;border-radius:999px;background:#1d6fe0;color:#fff;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 4px 14px rgba(29,111,224,.45);animation:rvGlow 1.8s ease-out infinite}
+.rv-btn svg{width:26px;height:26px;flex:none}
+@keyframes rvGlow{0%{box-shadow:0 0 0 0 rgba(29,111,224,.7),0 4px 14px rgba(29,111,224,.45)}70%{box-shadow:0 0 0 14px rgba(29,111,224,0),0 4px 14px rgba(29,111,224,.45)}100%{box-shadow:0 4px 14px rgba(29,111,224,.45)}}
+.stage.compact .rv-btn{min-height:38px;font-size:14px}
+body.rv-open{overflow:hidden}
+.rvx{position:fixed;inset:0;z-index:90;background:#0d1117;color:#fff;touch-action:none;cursor:grab;font-family:var(--body);-webkit-user-select:none;user-select:none}
+.rvx:active{cursor:grabbing}
+.rvx canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.rvx::after{content:"";position:absolute;inset:auto 0 0 0;height:24%;background:linear-gradient(transparent,rgba(8,12,18,.6));pointer-events:none}
+.rvx .rv-top{position:absolute;z-index:3;top:max(10px,env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));display:flex;gap:8px;align-items:flex-start;pointer-events:none}
+.rvx .rv-place{pointer-events:auto;display:flex;flex-direction:column;gap:1px;padding:8px 14px 9px;border-radius:14px;background:rgba(16,22,30,.74);max-width:68%}
+.rvx .rv-place b{font-size:17px;font-weight:800;line-height:1.3}
+.rvx .rv-place span{font-size:13px;opacity:.85}
+.rvx .rv-sp{flex:1}
+.rvx .rv-ctl{pointer-events:auto;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.rvx .rv-ctl button{min-width:44px;height:44px;border:0;border-radius:12px;background:rgba(16,22,30,.74);color:#fff;font-size:20px;font-weight:800;cursor:pointer;display:grid;place-items:center;padding:0 10px}
+.rvx .rv-ctl .rv-close{background:#fff;color:#16202d;font-size:15px;padding:0 14px}
+.rvx .rv-ctl svg{width:22px;height:22px}
+.rvx .rv-poi{position:absolute;z-index:2;left:0;top:0;pointer-events:none;display:flex;flex-direction:column;align-items:center}
+.rvx .rv-poi b{padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.94);color:#14202c;font-size:14px;font-weight:800;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.rvx .rv-poi i{width:2px;height:22px;background:rgba(255,255,255,.9)}
+.rvx .rv-ground{position:absolute;z-index:2;left:50%;bottom:calc(7% + 40px);width:220px;height:220px;margin-left:-110px;perspective:520px;pointer-events:none}
+.rvx .rv-plane{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(66deg)}
+.rvx .rv-arw{position:absolute;left:50%;top:50%;width:84px;height:120px;margin:-120px 0 0 -42px;transform-origin:50% 100%;pointer-events:auto;cursor:pointer;border:0;background:none;padding:0}
+.rvx .rv-arw svg{width:100%;height:100%;filter:drop-shadow(0 6px 6px rgba(0,0,0,.45))}
+.rvx .rv-ring{position:absolute;z-index:3;left:max(10px,env(safe-area-inset-left,0px));bottom:calc(max(10px,env(safe-area-inset-bottom,0px)) + 56px);width:84px;height:84px;border-radius:50%;background:rgba(16,22,30,.74);display:grid;place-items:center}
+.rvx .rv-ring svg{width:76px;height:76px}
+.rvx .rv-step{position:absolute;z-index:3;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;min-height:46px;padding:6px 12px;border-radius:12px;background:rgba(16,22,30,.8);font-size:14px}
+.rvx .rv-step b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rvx .rv-step small{flex:none;font-size:11px;opacity:.75}
+.rvx .rv-hint{position:absolute;z-index:3;left:50%;top:24%;transform:translate(-50%,-50%);padding:10px 16px;border-radius:999px;background:rgba(16,22,30,.74);font-weight:800;font-size:15px;white-space:nowrap;pointer-events:none;transition:opacity .5s}
+.rvx .rv-hint.off{opacity:0}
+.rvx .rv-toast{position:absolute;z-index:4;left:50%;bottom:calc(max(10px,env(safe-area-inset-bottom,0px)) + 150px);transform:translateX(-50%);max-width:calc(100% - 32px);padding:10px 16px;border-radius:12px;background:rgba(16,22,30,.92);font-size:14px;font-weight:800;text-align:center;transition:opacity .3s}
+.rvx .rv-toast.off{opacity:0;pointer-events:none}
+.rvx .rv-load{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.rv-btn{animation:none}.rvx .rv-hint{transition:none}}
+</style>
+<div class="rvx" id="rvx" hidden role="dialog" aria-modal="true" aria-label="로드뷰 (360 사진). 좌우로 끌어서 둘러보기, 화살표 키로 돌리기, Esc로 닫기" tabindex="-1">
+  <canvas id="rvGl"></canvas>
+  <div class="rv-load" id="rvLoad">사진 불러오는 중…</div>
+  <div class="rv-poi" id="rvPois"></div>
+  <div class="rv-ground"><div class="rv-plane" id="rvPlane"></div></div>
+  <div class="rv-top">
+    <div class="rv-place"><b id="rvName"></b><span id="rvSub"></span></div>
+    <div class="rv-sp"></div>
+    <div class="rv-ctl">
+      <button type="button" class="rv-close" id="rvClose">✕ 길 안내로</button>
+      <button type="button" id="rvIn" aria-label="확대">+</button>
+      <button type="button" id="rvOut" aria-label="축소">−</button>
+      <button type="button" id="rvFront" aria-label="처음 방향으로 돌아보기"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg></button>
+    </div>
+  </div>
+  <div class="rv-ring" title="보고 있는 방향 (위 = 처음 방향)"><svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="40" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2"/><path id="rvFan" fill="rgba(47,209,122,.55)" stroke="#2fd17a" stroke-width="1.5"/><rect x="-7" y="-47" width="14" height="9" rx="2" fill="#fff"/><circle r="5" fill="#fff" stroke="#14202c" stroke-width="1.5"/></svg></div>
+  <div class="rv-hint off" id="rvHint">← 끌어서 좌우로 둘러보기 →</div>
+  <div class="rv-toast off" id="rvToast" role="status"></div>
+  <div class="rv-step"><b id="rvStep"></b><small>© 2026 제작 한결</small></div>
 </div>
 
 <script>
@@ -542,7 +602,7 @@ const ENTS = [
   { id:"ENT_S",  name:"5남 가운데 입구 (시계탑)",   p:[21.5,0.3], join:[21.5,0.6],          home:"N1" },
   { id:"ENT_SE", name:"5동 남쪽 입구",              p:[XEND-0.3,4.4], join:[XEND-1.5,4.4],  home:"E" },   /* v40: 꼭짓점 계단 바로 북쪽(5동 쪽) */
   { id:"ENT_E",  name:"5동 가운데 입구",             p:[XEND-0.3,(3+YEND)/2], join:[XEND-1.5,(3+YEND)/2], home:"E" },
-  { id:"ENT_NE", name:"5동 북쪽 모서리 입구",        p:[XEND-0.3,YEND-0.4], join:[XEND-1.5,YEND-0.4], home:"E" }
+  { id:"ENT_NE", name:"5북 출입구",                 p:[XEND-0.3,YEND-0.4], join:[XEND-1.5,YEND-0.4], home:"E" }
 ];
 {
   const base=[...EDGES];
@@ -964,7 +1024,7 @@ function render(){
   $("scene").innerHTML= half
     ? half.map(h=>{FS=[{...h,op:1},...focusSpec(fk).filter(s=>s.op<1&&s.x1>=h.x0&&s.x0<=h.x1)];return `<p class="half-cap">${h.cap}</p>`+scene(steps)}).join("")
     : scene(steps);
-  $("scene").insertAdjacentHTML("beforeend",`<button type="button" class="pz-reset"${state.zr?"":" hidden"}>↺ 원래대로</button><button type="button" class="fs-float" aria-label="지도를 전체화면으로 크게 보기">⛶ 전체화면</button>`+cmpHTML()); PTR.clear(); PZ=null;
+  $("scene").insertAdjacentHTML("beforeend",`<button type="button" class="pz-reset"${state.zr?"":" hidden"}>↺ 원래대로</button><button type="button" class="fs-float" aria-label="지도를 전체화면으로 크게 보기">⛶ 전체화면</button>`+cmpHTML()+rvBtnHTML(steps[state.step].node)); PTR.clear(); PZ=null;
   if(state.view==="part"){
     const i=RING.indexOf(fk),pv=RING[i-1],nx=RING[i+1];
     $("scene").insertAdjacentHTML("beforeend",
@@ -1192,6 +1252,107 @@ function nudgeFs(){
 $("viewAll").addEventListener("click",()=>{state.zr=null;state.view="all";render()});
 $("viewMap").addEventListener("click",()=>{state.zr=null;state.mapK=null;state.view="map";render()});
 $("bldgTabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const r=MRING,i=r.indexOf(curK()),j=r.indexOf(b.dataset.k);if(i===j)return;state.mapK=b.dataset.k;state.slide=j>i?"in-r":"in-l";render()});
+
+/* ── v58: 로드뷰 — 360 사진을 좌우로만 돌려 봄 (위아래 회전 없음).
+   사진 규칙: 찍힌 사람 얼굴은 모자이크, 촬영자는 사진에서 지움(아래쪽을 바닥색으로 덮음). 화면 아래 끝은 RV_LOW도에 고정해 그 아래는 안 보임.
+   사진 추가: rv/ 폴더에 jpg를 넣고 PANOS에 [위치 키]: {...} 한 줄 추가. 위치 키 = 길 찾기 지점 이름(ENT_S 등) ── */
+const PANOS={
+  ENT_NE:{ name:"5북 출입구", sub:"5호관 · 1층 바깥 (엘리베이터 쪽)", src:"rv/ENT_NE.jpg", yaw0:0,
+    pois:[{t:"5호관 출입문",lon:0,lat:4}], links:[{lon:0,label:"5호관 안으로",to:null}] }
+};
+const RV_ICON=`<svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="6" r="3.2" fill="#fff"/><path d="M9.5 21v-7.2a3.5 3.5 0 0 1 7 0V21" fill="#fff"/><ellipse cx="13" cy="21.5" rx="10" ry="3" fill="none" stroke="#fff" stroke-width="1.8"/></svg>`;
+function rvBtnHTML(node){ return PANOS[node]?`<button type="button" class="rv-btn" data-rv="${node}" aria-label="${PANOS[node].name} 로드뷰 보기">${RV_ICON}로드뷰</button>`:""; }
+{
+  const RV_LOW=-32, VMIN=30;
+  const box=$("rvx"), cv=$("rvGl");
+  let gl=null, U={}, tex=null, cur=null, ready=false, yaw=0, vfov=null, vel=0, dirty=true, W=1, H=1, raf=0, drag=false, lastFocus=null, loadId=0;
+  const rad=d=>d*Math.PI/180, deg=r=>r*180/Math.PI, norm=a=>((a+180)%360+360)%360-180;
+  const asp=()=>W/H, vmax=()=>asp()<1?84:64, pitch=()=>Math.max(0,vfov/2+RV_LOW);
+  const hf=()=>deg(2*Math.atan(Math.tan(rad(vfov/2))*asp()));
+  function glInit(){
+    gl=cv.getContext("webgl",{antialias:false,alpha:false})||cv.getContext("experimental-webgl"); if(!gl)return false;
+    const vs="attribute vec2 p;varying vec2 q;void main(){q=p;gl_Position=vec4(p,0.,1.);}";
+    const fs="precision highp float;varying vec2 q;uniform sampler2D t;uniform float yaw,pit,tx,ty;void main(){vec3 d=normalize(vec3(q.x*tx,q.y*ty,1.));float cp=cos(pit),sp=sin(pit);vec3 a=vec3(d.x,d.y*cp+d.z*sp,-d.y*sp+d.z*cp);float cy=cos(yaw),sy=sin(yaw);vec3 b=vec3(a.x*cy+a.z*sy,a.y,-a.x*sy+a.z*cy);gl_FragColor=texture2D(t,vec2(fract(.5+atan(b.x,b.z)/6.2831853),.5-asin(clamp(b.y,-1.,1.))/3.1415927));}";
+    const sh=(k,src)=>{const o=gl.createShader(k);gl.shaderSource(o,src);gl.compileShader(o);return o};
+    const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+    const lp=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
+    for(const n of["yaw","pit","tx","ty"])U[n]=gl.getUniformLocation(pr,n);
+    tex=gl.createTexture(); return true;
+  }
+  function size(){ const r=Math.min(2,devicePixelRatio||1);W=box.clientWidth||innerWidth;H=box.clientHeight||innerHeight;
+    cv.width=Math.round(W*r);cv.height=Math.round(H*r);if(gl)gl.viewport(0,0,cv.width,cv.height);vfov=Math.min(vmax(),Math.max(VMIN,vfov??vmax()));dirty=true; }
+  new ResizeObserver(()=>{if(!box.hidden)size()}).observe(box);
+  function proj(lon,lat){
+    const L=rad(lon),A=rad(lat),y=rad(yaw),p=rad(pitch());
+    const wx=Math.cos(A)*Math.sin(L),wy=Math.sin(A),wz=Math.cos(A)*Math.cos(L);
+    const x=wx*Math.cos(y)-wz*Math.sin(y),z1=wx*Math.sin(y)+wz*Math.cos(y);
+    const yy=wy*Math.cos(p)-z1*Math.sin(p),z=wy*Math.sin(p)+z1*Math.cos(p); if(z<=.05)return null;
+    const ty=Math.tan(rad(vfov/2)),tx=ty*asp(); return [W/2*(1+x/(z*tx)),H/2*(1-yy/(z*ty))];
+  }
+  function frame(){
+    raf=0; if(box.hidden)return;
+    if(Math.abs(vel)>.01&&!drag){yaw=norm(yaw+vel);vel*=.92;dirty=true}
+    if(dirty&&ready){
+      gl.uniform1f(U.yaw,rad(yaw));gl.uniform1f(U.pit,rad(pitch()));const ty=Math.tan(rad(vfov/2));gl.uniform1f(U.ty,ty);gl.uniform1f(U.tx,ty*asp());
+      gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+      [...$("rvPois").children].forEach((el,i)=>{const o=cur.pois[i],s=proj(o.lon,o.lat);el.style.display=s?"":"none";if(s)el.style.transform=`translate(${s[0].toFixed(1)}px,${s[1].toFixed(1)}px) translate(-50%,-100%)`});
+      [...$("rvPlane").children].forEach((el,i)=>el.style.transform=`rotate(${(cur.links[i].lon-yaw).toFixed(1)}deg)`);
+      const h=hf()/2,a0=rad(-h-90),a1=rad(h-90),r=36;
+      $("rvFan").setAttribute("d",`M0 0 L${(r*Math.cos(a0)).toFixed(1)} ${(r*Math.sin(a0)).toFixed(1)} A${r} ${r} 0 0 1 ${(r*Math.cos(a1)).toFixed(1)} ${(r*Math.sin(a1)).toFixed(1)}Z`);
+      $("rvFan").setAttribute("transform",`rotate(${(yaw-cur.yaw0).toFixed(1)})`);
+      dirty=false;
+    }
+    raf=requestAnimationFrame(frame);
+  }
+  let tt; function toast(m){const t=$("rvToast");t.textContent=m;t.classList.remove("off");clearTimeout(tt);tt=setTimeout(()=>t.classList.add("off"),2600)}
+  function openRV(key){
+    const pn=PANOS[key]; if(!pn)return;
+    if(!gl&&!glInit()){ $("msg").textContent="이 브라우저에서는 360 사진을 보여 줄 수 없어요 (WebGL 꺼짐)."; $("msg").hidden=false; return; }
+    cur=pn; ready=false; yaw=pn.yaw0; vel=0; vfov=null; lastFocus=document.activeElement;
+    $("rvName").textContent=pn.name; $("rvSub").textContent=pn.sub;
+    const steps=buildSteps(), st=steps[Math.min(state.step,steps.length-1)];
+    $("rvStep").textContent=`${state.step+1}/${steps.length} · ${st.t}`;
+    $("rvPois").innerHTML=pn.pois.map(o=>`<div class="rv-poi"><b>${o.t}</b><i></i></div>`).join("");
+    $("rvPlane").innerHTML=pn.links.map((l,i)=>`<button type="button" class="rv-arw" data-i="${i}" aria-label="${l.label}"><svg viewBox="0 0 84 120"><path d="M42 4 80 58 56 58 56 116 28 116 28 58 4 58Z" fill="#fff" stroke="rgba(20,32,44,.55)" stroke-width="3" stroke-linejoin="round"/></svg></button>`).join("");
+    $("rvLoad").hidden=false; $("rvLoad").textContent="사진 불러오는 중…";
+    box.hidden=false; document.body.classList.add("rv-open"); size(); box.focus({preventScroll:true});
+    $("rvHint").classList.remove("off"); setTimeout(()=>$("rvHint").classList.add("off"),5000);
+    const id=++loadId, img=new Image();
+    img.onload=()=>{ if(id!==loadId)return; let src=img; const mx=gl.getParameter(gl.MAX_TEXTURE_SIZE);
+      if(img.width>mx){const c=document.createElement("canvas");c.width=mx;c.height=mx/2;c.getContext("2d").drawImage(img,0,0,mx,mx/2);src=c}
+      gl.bindTexture(gl.TEXTURE_2D,tex);
+      for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,src); ready=true; dirty=true; $("rvLoad").hidden=true; };
+    img.onerror=()=>{ if(id===loadId) $("rvLoad").textContent="사진을 불러오지 못했어요"; };
+    img.src=pn.src;
+    if(!raf) raf=requestAnimationFrame(frame);
+  }
+  function closeRV(){ box.hidden=true; document.body.classList.remove("rv-open"); cancelAnimationFrame(raf); raf=0; loadId++; if(lastFocus&&lastFocus.focus) try{lastFocus.focus({preventScroll:true})}catch(_){} }
+  $("scene").addEventListener("click",e=>{const b=e.target.closest(".rv-btn"); if(b) openRV(b.dataset.rv);});
+  $("rvClose").addEventListener("click",closeRV);
+  $("rvIn").addEventListener("click",()=>{vfov=Math.max(VMIN,vfov/1.25);dirty=true});
+  $("rvOut").addEventListener("click",()=>{vfov=Math.min(vmax(),vfov*1.25);dirty=true});
+  $("rvFront").addEventListener("click",()=>{const from=yaw,d=norm(cur.yaw0-from),t0=performance.now();vel=0;(function st(t){const k=Math.min(1,(t-t0)/450);yaw=norm(from+d*(1-(1-k)**3));dirty=true;if(k<1)requestAnimationFrame(st)})(t0)});
+  $("rvPlane").addEventListener("click",e=>{const b=e.target.closest(".rv-arw");if(!b)return;const l=cur.links[+b.dataset.i];
+    if(l.to&&PANOS[l.to]) openRV(l.to); else toast(`${l.label}: 다음 사진은 아직 없어요`)});
+  const PT=new Map(); let lx=0,lt=0,pd=0,pv=0;
+  const pts=()=>[...PT.values()];
+  box.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;PT.set(e.pointerId,[e.clientX,e.clientY]);try{box.setPointerCapture(e.pointerId)}catch(_){}
+    if(PT.size===1){drag=true;vel=0;lx=e.clientX;lt=performance.now()} if(PT.size===2){const [a,b]=pts();pd=Math.hypot(a[0]-b[0],a[1]-b[1]);pv=vfov}});
+  box.addEventListener("pointermove",e=>{if(!PT.has(e.pointerId))return;PT.set(e.pointerId,[e.clientX,e.clientY]);
+    if(PT.size>=2){const [a,b]=pts(),d=Math.hypot(a[0]-b[0],a[1]-b[1]);vfov=Math.min(vmax(),Math.max(VMIN,pv*pd/Math.max(1,d)));dirty=true;return}
+    if(!drag)return;const dx=e.clientX-lx,now=performance.now(),k=hf()/W;yaw=norm(yaw-dx*k);vel=-dx*k/Math.max(8,now-lt)*16;lx=e.clientX;lt=now;dirty=true;$("rvHint").classList.add("off")});
+  const pu=e=>{PT.delete(e.pointerId);if(!PT.size)drag=false;else{lx=pts()[0][0];vel=0}};
+  box.addEventListener("pointerup",pu);box.addEventListener("pointercancel",pu);
+  box.addEventListener("wheel",e=>{e.preventDefault();vfov=Math.min(vmax(),Math.max(VMIN,vfov*Math.exp(e.deltaY*.0012)));dirty=true},{passive:false});
+  box.addEventListener("keydown",e=>{
+    if(e.key==="Escape"){closeRV();e.stopPropagation();}
+    else if(e.key==="ArrowLeft"){yaw=norm(yaw-8);dirty=true}
+    else if(e.key==="ArrowRight"){yaw=norm(yaw+8);dirty=true}
+    else if(e.key==="+"||e.key==="="){vfov=Math.max(VMIN,vfov/1.15);dirty=true}
+    else if(e.key==="-"){vfov=Math.min(vmax(),vfov*1.15);dirty=true} else return; e.preventDefault();});
+}
 
 fillSelects();fillFloors();setCompact();render();
 </script>
