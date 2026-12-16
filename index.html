@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!doctype html>
 <!-- 5그와트 길잡이 © 2026 제작 한결 · 무단 복제·배포 금지 --><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>5그와트 길잡이 v72</title>
+<title>5그와트 길잡이 v73</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -327,7 +327,7 @@ body.fs{overflow:hidden}
 <div class="wrap">
   <header class="head">
     <div class="brand">
-      <h1>5그와트 <span class="x2">길잡이</span> <span class="proto" title="현재 버전">v72</span></h1>
+      <h1>5그와트 <span class="x2">길잡이</span> <span class="proto" title="현재 버전">v73</span></h1>
       <p>출발할 입구를 누르고 도착지를 고르면, 입체 모형 위에 가는 길을 그려 줍니다.</p>
     </div>
     <span class="tag">초안 · 호실 범위는 예시</span>
@@ -425,7 +425,7 @@ body.fs{overflow:hidden}
   </div>
 
   <footer class="foot">
-    <span>창의융합세미나 프로젝트 A · v72 (2026-12-16)</span>
+    <span>창의융합세미나 프로젝트 A · v73 (2026-12-16)</span>
     <span>호실 범위는 예시이며 현장에서 확인한 값으로 바꿔 써야 합니다.</span>
     <span class="copy">© 2026 제작 한결 · 무단 복제·배포 금지</span>
   </footer>
@@ -1313,7 +1313,7 @@ const PANOS={   /* v60. pos=평면 위치(지도 그림 좌표, 추정), hd=사�
   AlowF1:{ z:1, g:"5남 X자 계단", name:"5남 X자 계단 앞", sub:"1층 · 중앙 출입구 쪽", fl:"1층", pos:[13.0,0.8], hd:270, src:"rv/AlowF1.jpg", yaw0:0,
     pois:[{t:"5남 X자 계단",lon:0,lat:12}], links:[{lon:-170,lat:-14,label:"입구 쪽으로",to:"S_W3",face:-176},{lon:0,lat:-4,label:"계단 올라가기 (1.5층)",to:"AL1",face:0,k:"up"}] },
   AL1:{ z:1.5, g:"5남 X자 계단", name:"5남 X자 계단 1.5층", sub:"반층 참", fl:"1.5층", pos:[10.5,1.5], hd:270, src:"rv/AL1.jpg", yaw0:0,
-    pois:[], links:[{lon:-151,lat:-18,label:"1층으로 내려가기",to:"AlowF1",face:-170,k:"down"},{lon:178,lat:-4,label:"2층 (중앙 출입구 쪽 5남)",to:"A175",face:13,k:"up"},{lon:0,lat:-4,label:"2층 (5서 쪽 5남)",to:null,k:"up"},{lon:22,lat:-18,label:"1층으로 내려가기 (5서 쪽 5남)",to:"AlowB125",face:-140,k:"down"}] },
+    pois:[], links:[{lon:-151,lat:-18,label:"1층으로 내려가기",to:"AlowF1",face:-170,k:"down"},{lon:178,lat:-4,label:"2층 (중앙 출입구 쪽 5남)",to:"A175",face:13,k:"up"},{lon:0,lat:-4,label:"2층 (5서 쪽 5남)",to:"A175W",face:-165,k:"up"},{lon:22,lat:-18,label:"1층으로 내려가기 (5서 쪽 5남)",to:"AlowB125",face:-140,k:"down"}] },
   AlowB125:{ z:1.25, g:"5남 X자 계단", name:"5남 X자 계단 1.25층", sub:"5서 쪽 5남 1층으로 내려가는 계단", fl:"1.25층", pos:[9.3,2.2], hd:75, src:"rv/AlowB125.jpg", yaw0:0,   /* v63: 정면 = 1.5층 반층 참 쪽(올라감), 왼쪽 뒤 = 5서 쪽 5남 1층(내려감) */
     pois:[], links:[{lon:0,lat:-10,label:"1.5층으로 올라가기",to:"AL1",face:-160,k:"up"},{lon:-140,lat:-20,label:"1층으로 (5서 쪽 5남)",to:"AlowB1",face:-5,k:"down"}] },
   AlowB1:{ z:1, g:"5남 1층 (5서 쪽)", name:"5남 X자 계단 아래 (5서 쪽)", sub:"5서 쪽 5남 1층", fl:"1층", pos:[8.0,1.6], hd:275, src:"rv/AlowB1.jpg", yaw0:-5,   /* v66 */
@@ -1340,8 +1340,12 @@ const PANOS={   /* v60. pos=평면 위치(지도 그림 좌표, 추정), hd=사�
     pois:[], links:[{lon:175,lat:-14,label:"5서 X자 계단 쪽으로",to:"BN2",face:180},{lon:-82,lat:-14,label:"5남 X자 계단 쪽으로",to:"N2F2B",face:0}] },
   N2F2B:{ z:2, g:"5남 2층 (5서 쪽)", name:"5남 2층 복도 (5서 쪽) ①", sub:"5남 237B호 앞", fl:"2층", pos:[5.2,1.5], hd:90, src:"rv/N2F2B.jpg", yaw0:0,   /* v72 */
     pois:[], links:[{lon:180,lat:-14,label:"5서 쪽으로",to:"N2F2A",face:98},{lon:0,lat:-14,label:"5남 X자 계단 쪽으로",to:"N2F2C",face:-5}] },
-  N2F2C:{ z:2, g:"5남 2층 (5서 쪽)", name:"5남 2층 복도 (5서 쪽) ②", sub:"액자 걸린 복도", fl:"2층", pos:[7.0,1.5], hd:95, src:"rv/N2F2C.jpg", yaw0:-5,   /* v72. 다음 사진 = 5남 X자 계단 2층(사용자 예고) */
-    pois:[], links:[{lon:176,lat:-14,label:"5서 쪽으로",to:"N2F2B",face:180},{lon:-5,lat:-14,label:"5남 X자 계단 쪽으로",to:null}] },
+  N2F2C:{ z:2, g:"5남 2층 (5서 쪽)", name:"5남 2층 복도 (5서 쪽) ②", sub:"액자 걸린 복도", fl:"2층", pos:[7.0,1.5], hd:95, src:"rv/N2F2C.jpg", yaw0:-5,   /* v72. −5° → 5남 X자 계단 2층(v73) */
+    pois:[], links:[{lon:176,lat:-14,label:"5서 쪽으로",to:"N2F2B",face:180},{lon:-5,lat:-14,label:"5남 X자 계단 쪽으로",to:"A2W",face:15}] },
+  A2W:{ z:2, g:"5남 X자 계단", name:"5남 X자 계단 2층 (5서 쪽)", sub:"5서 쪽 5남 2층 계단 앞", fl:"2층", pos:[8.0,0.9], hd:80, src:"rv/A2W.jpg", yaw0:15,   /* v73. 35° = 내려가는 계단(1.75층), −165° = 액자 복도 문(5서 쪽 5남 2층). −40° 부근 위로 가는 계단은 화살표 안 넣음 */
+    pois:[], links:[{lon:-165,lat:-14,label:"5남 2층 복도 (5서 쪽)으로",to:"N2F2C",face:180},{lon:35,lat:-18,label:"계단으로 내려가기 (1.5층)",to:"A175W",face:0,k:"down"}] },
+  A175W:{ z:1.75, g:"5남 X자 계단", name:"5남 X자 계단 1.75층 (5서 쪽)", sub:"5서 쪽 5남 2층으로 가는 계단", fl:"1.75층", pos:[9.1,0.8], hd:85, src:"rv/A175W.jpg", yaw0:0,   /* v73. 0° = 내려감(1.5층 반층 참), −165° = 올라감(2층) */
+    pois:[], links:[{lon:0,lat:-18,label:"1.5층으로 내려가기",to:"AL1",face:180,k:"down"},{lon:-165,lat:-6,label:"2층으로 올라가기 (5서 쪽 5남)",to:"A2W",face:-160,k:"up"}] },
   A175:{ z:1.75, g:"5남 X자 계단", name:"5남 X자 계단 1.75층", sub:"2층(중앙 출입구 쪽)으로 올라가는 중", fl:"1.75층", pos:[11.7,2.3], hd:77, src:"rv/A175.jpg", yaw0:13,
     pois:[], links:[{lon:180,lat:-20,label:"1.5층으로 내려가기",to:"AL1",face:0,k:"down"},{lon:13,lat:-6,label:"2층으로",to:"AupB1",face:14,k:"up"}] },
   AupB1:{ z:2, g:"5남 X자 계단", name:"5남 2층", sub:"X자 계단 위 · 중앙 출입구 쪽", fl:"2층", pos:[12.9,2.2], hd:76, src:"rv/AupB1.jpg", yaw0:14,
