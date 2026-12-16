@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!doctype html>
 <!-- 5그와트 길잡이 © 2026 제작 한결 · 무단 복제·배포 금지 --><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>5그와트 길잡이 v69</title>
+<title>5그와트 길잡이 v70</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -327,7 +327,7 @@ body.fs{overflow:hidden}
 <div class="wrap">
   <header class="head">
     <div class="brand">
-      <h1>5그와트 <span class="x2">길잡이</span> <span class="proto" title="현재 버전">v69</span></h1>
+      <h1>5그와트 <span class="x2">길잡이</span> <span class="proto" title="현재 버전">v70</span></h1>
       <p>출발할 입구를 누르고 도착지를 고르면, 입체 모형 위에 가는 길을 그려 줍니다.</p>
     </div>
     <span class="tag">초안 · 호실 범위는 예시</span>
@@ -425,7 +425,7 @@ body.fs{overflow:hidden}
   </div>
 
   <footer class="foot">
-    <span>창의융합세미나 프로젝트 A · v69 (2026-12-16)</span>
+    <span>창의융합세미나 프로젝트 A · v70 (2026-12-16)</span>
     <span>호실 범위는 예시이며 현장에서 확인한 값으로 바꿔 써야 합니다.</span>
     <span class="copy">© 2026 제작 한결 · 무단 복제·배포 금지</span>
   </footer>
@@ -454,11 +454,11 @@ body.rv-open{overflow:hidden}
 .rvx .rv-poi{position:absolute;z-index:2;left:0;top:0;pointer-events:none;display:flex;flex-direction:column;align-items:center}
 .rvx .rv-poi b{padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.94);color:#14202c;font-size:14px;font-weight:800;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .rvx .rv-poi i{width:2px;height:22px;background:rgba(255,255,255,.9)}
-.rvx .rv-ground{position:absolute;z-index:2;left:50%;bottom:calc(7% + 40px);width:220px;height:220px;margin-left:-110px;perspective:520px;pointer-events:none}
-.rvx .rv-plane{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(66deg)}
-.rvx .rv-arw{position:absolute;left:50%;top:50%;width:62px;height:96px;margin:-96px 0 0 -31px;transform-origin:50% 100%;pointer-events:auto;cursor:pointer;border:0;background:none;padding:0}
-.rvx .rv-arw svg{width:100%;height:100%;filter:drop-shadow(0 6px 6px rgba(0,0,0,.45))}
-.rvx .rv-arw.none{opacity:.45}
+.rvx .rv-hots{position:absolute;z-index:2;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.rvx .rv-arw{pointer-events:auto;cursor:pointer;filter:drop-shadow(0 4px 5px rgba(0,0,0,.5))}
+.rvx .rv-arw polygon{fill:#fff;stroke:rgba(20,32,44,.6);stroke-width:2.5;stroke-linejoin:round}
+.rvx .rv-arw.none{opacity:.5}
+.rvx .rv-arw:focus{outline:none} .rvx .rv-arw:focus-visible polygon{stroke:#2fd17a;stroke-width:5}
 .rvx .rv-old-hot{position:absolute;z-index:2;left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;padding:0;cursor:pointer;color:#fff;font:inherit}
 .rvx .rv-hot i{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.95);border:3px solid #1d6fe0;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.5)}
 .rvx .rv-hot i svg{width:30px;height:30px}
@@ -467,6 +467,7 @@ body.rv-open{overflow:hidden}
 .rvx .rv-hot:focus-visible i{outline:3px solid #2fd17a;outline-offset:2px}
 .rvx .rv-map{position:absolute;z-index:3;left:max(10px,env(safe-area-inset-left,0px));bottom:calc(max(10px,env(safe-area-inset-bottom,0px)) + 56px);padding:5px 6px 4px;border:0;border-radius:12px;background:rgba(255,255,255,.95);color:#16202d;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;box-shadow:0 2px 10px rgba(0,0,0,.35);font:inherit}
 .rvx .rv-map svg{display:block;width:150px;height:auto}
+@media (max-width:480px){.rvx .rv-map svg{width:104px}}   /* v70: 휴대폰에서 바닥 화살표를 가리지 않게 */
 .rvx .rv-map small{font-size:11px;font-weight:800;color:#1d6fe0}
 .rvx .rv-pick{position:absolute;z-index:6;left:0;right:0;bottom:0;max-height:90%;overflow:auto;background:#fff;color:#16202d;border-radius:18px 18px 0 0;padding:14px 14px max(16px,env(safe-area-inset-bottom,0px));box-shadow:0 -10px 30px rgba(0,0,0,.45);cursor:auto;touch-action:pan-y;-webkit-user-select:none;user-select:none}
 .rvx .rv-pick .ph{display:flex;align-items:center;gap:8px;margin-bottom:8px}
@@ -504,7 +505,7 @@ body.rv-open{overflow:hidden}
   <canvas id="rvGl"></canvas>
   <div class="rv-load" id="rvLoad">사진 불러오는 중…</div>
   <div class="rv-poi" id="rvPois"></div>
-  <div class="rv-ground"><div class="rv-plane" id="rvHots"></div></div>
+  <svg class="rv-hots" id="rvHots" aria-label="이동 화살표"></svg>
   <div class="rv-top">
     <div class="rv-place"><b id="rvName"></b><span id="rvSub"></span></div>
     <div class="rv-sp"></div>
@@ -1296,44 +1297,44 @@ $("bldgTabs").addEventListener("click",e=>{const b=e.target.closest("button");if
 const PANOS={   /* v60. pos=평면 위치(지도 그림 좌표, 추정), hd=사진 가운데(0도)가 향한 방위(위=북 0, 동 90, 추정), fl=층, g=장소 묶음.
    links: lon=가로 방향, lat=높이(바닥은 -10~-20, 계단 위는 -4), to=이어지는 사진, face=도착해서 볼 방향, k=up/down(계단) */
   ENT_NE:{ z:1, g:"5북", name:"5북 출입구", sub:"5호관 · 1층 바깥 (엘리베이터 쪽)", fl:"1층 바깥", pos:[XEND+1.3,YEND-0.4], hd:270, src:"rv/ENT_NE.jpg", yaw0:0,
-    pois:[{t:"5호관 출입문",lon:0,lat:4}], links:[{lon:0,lat:-8,label:"5호관 안으로",to:"NE_IN"}] },
+    pois:[{t:"5호관 출입문",lon:0,lat:4}], links:[{lon:0,lat:-8,label:"5호관 안으로",to:"NE_IN",face:90}] },
   NE_IN:{ z:1, g:"5북", name:"5북 출입구 안쪽", sub:"1층 · 5동 쪽을 바라봄", fl:"1층", pos:[XEND-1.3,YEND-0.4], hd:180, src:"rv/NE_IN.jpg", yaw0:0,
     pois:[{t:"5동 쪽",lon:0,lat:3}], links:[{lon:-93,lat:-10,label:"밖으로",to:"ENT_NE",face:180},{lon:0,lat:-12,label:"5동 쪽으로",to:null}] },
   ENT_S:{ z:1, g:"5남 1층", name:"5남 가운데 입구 (시계탑)", sub:"5호관 · 1층 바깥", fl:"1층 바깥", pos:[21.5,-1.3], hd:0, src:"rv/ENT_S.jpg", yaw0:0,
-    pois:[{t:"5호관 출입문",lon:5,lat:4}], links:[{lon:5,lat:-8,label:"5호관 안으로",to:"S_IN"}] },
+    pois:[{t:"5호관 출입문",lon:5,lat:4}], links:[{lon:5,lat:-8,label:"5호관 안으로",to:"S_IN",face:5}] },
   S_IN:{ z:1, g:"5남 1층", name:"5남 입구 안쪽", sub:"5남 1층 · 중앙계단 앞", fl:"1층", pos:[21.5,1.0], hd:0, src:"rv/S_IN.jpg", yaw0:0,
-    pois:[{t:"5남 중앙계단",lon:28,lat:3}], links:[{lon:180,lat:-12,label:"밖으로",to:"ENT_S",face:180},{lon:-71,lat:-12,label:"X자 계단 쪽 (왼쪽 복도)",to:"S_W1"}] },
+    pois:[{t:"5남 중앙계단",lon:28,lat:3}], links:[{lon:180,lat:-12,label:"밖으로",to:"ENT_S",face:180},{lon:-71,lat:-12,label:"X자 계단 쪽 (왼쪽 복도)",to:"S_W1",face:0}] },
   S_W1:{ z:1, g:"5남 1층", name:"5남 1층 복도 ①", sub:"입구에서 X자 계단 쪽으로", fl:"1층", pos:[18.8,0.8], hd:270, src:"rv/S_W1.jpg", yaw0:0,
-    pois:[], links:[{lon:-174,lat:-14,label:"입구 쪽으로",to:"S_IN",face:109},{lon:0,lat:-14,label:"X자 계단 쪽으로",to:"S_W2"}] },
+    pois:[], links:[{lon:-174,lat:-14,label:"입구 쪽으로",to:"S_IN",face:109},{lon:0,lat:-14,label:"X자 계단 쪽으로",to:"S_W2",face:21}] },
   S_W2:{ z:1, g:"5남 1층", name:"5남 1층 복도 ②", sub:"5남 119호 앞", fl:"1층", pos:[16.8,0.8], hd:249, src:"rv/S_W2.jpg", yaw0:21,
-    pois:[{t:"5남 119호",lon:-73,lat:14}], links:[{lon:-163,lat:-14,label:"입구 쪽으로",to:"S_W1",face:180},{lon:21,lat:-14,label:"X자 계단 쪽으로",to:"S_W3"}] },
+    pois:[{t:"5남 119호",lon:-73,lat:14}], links:[{lon:-163,lat:-14,label:"입구 쪽으로",to:"S_W1",face:180},{lon:21,lat:-14,label:"X자 계단 쪽으로",to:"S_W3",face:12}] },
   S_W3:{ z:1, g:"5남 1층", name:"5남 1층 복도 ③", sub:"5남 121호 앞", fl:"1층", pos:[14.8,0.8], hd:258, src:"rv/S_W3.jpg", yaw0:12,
-    pois:[{t:"5남 121호",lon:-102,lat:14}], links:[{lon:-176,lat:-14,label:"입구 쪽으로",to:"S_W2",face:-163},{lon:12,lat:-14,label:"X자 계단 쪽으로",to:"AlowF1"}] },
+    pois:[{t:"5남 121호",lon:-102,lat:14}], links:[{lon:-176,lat:-14,label:"입구 쪽으로",to:"S_W2",face:-163},{lon:12,lat:-14,label:"X자 계단 쪽으로",to:"AlowF1",face:0}] },
   AlowF1:{ z:1, g:"5남 X자 계단", name:"5남 X자 계단 앞", sub:"1층 · 중앙 출입구 쪽", fl:"1층", pos:[13.0,0.8], hd:270, src:"rv/AlowF1.jpg", yaw0:0,
-    pois:[{t:"5남 X자 계단",lon:0,lat:12}], links:[{lon:-170,lat:-14,label:"입구 쪽으로",to:"S_W3",face:-176},{lon:0,lat:-4,label:"계단 올라가기 (1.5층)",to:"AL1",k:"up"}] },
+    pois:[{t:"5남 X자 계단",lon:0,lat:12}], links:[{lon:-170,lat:-14,label:"입구 쪽으로",to:"S_W3",face:-176},{lon:0,lat:-4,label:"계단 올라가기 (1.5층)",to:"AL1",face:0,k:"up"}] },
   AL1:{ z:1.5, g:"5남 X자 계단", name:"5남 X자 계단 1.5층", sub:"반층 참", fl:"1.5층", pos:[10.5,1.5], hd:270, src:"rv/AL1.jpg", yaw0:0,
     pois:[], links:[{lon:-151,lat:-18,label:"1층으로 내려가기",to:"AlowF1",face:-170,k:"down"},{lon:178,lat:-4,label:"2층 (중앙 출입구 쪽 5남)",to:"A175",face:13,k:"up"},{lon:0,lat:-4,label:"2층 (5서 쪽 5남)",to:null,k:"up"},{lon:22,lat:-18,label:"1층으로 내려가기 (5서 쪽 5남)",to:"AlowB125",face:-140,k:"down"}] },
   AlowB125:{ z:1.25, g:"5남 X자 계단", name:"5남 X자 계단 1.25층", sub:"5서 쪽 5남 1층으로 내려가는 계단", fl:"1.25층", pos:[9.3,2.2], hd:75, src:"rv/AlowB125.jpg", yaw0:0,   /* v63: 정면 = 1.5층 반층 참 쪽(올라감), 왼쪽 뒤 = 5서 쪽 5남 1층(내려감) */
     pois:[], links:[{lon:0,lat:-10,label:"1.5층으로 올라가기",to:"AL1",face:-160,k:"up"},{lon:-140,lat:-20,label:"1층으로 (5서 쪽 5남)",to:"AlowB1",face:-5,k:"down"}] },
   AlowB1:{ z:1, g:"5남 1층 (5서 쪽)", name:"5남 X자 계단 아래 (5서 쪽)", sub:"5서 쪽 5남 1층", fl:"1층", pos:[8.0,1.6], hd:275, src:"rv/AlowB1.jpg", yaw0:-5,   /* v66 */
-    pois:[], links:[{lon:155,lat:-6,label:"계단 올라가기 (1.25층)",to:"AlowB125",face:0,k:"up"},{lon:-5,lat:-14,label:"5서 쪽으로",to:"N2_W1"}] },
+    pois:[], links:[{lon:155,lat:-6,label:"계단 올라가기 (1.25층)",to:"AlowB125",face:0,k:"up"},{lon:-5,lat:-14,label:"5서 쪽으로",to:"N2_W1",face:0}] },
   N2_W1:{ z:1, g:"5남 1층 (5서 쪽)", name:"5남 1층 복도 (5서 쪽) ①", sub:"5남 132호 앞", fl:"1층", pos:[6.3,1.5], hd:270, src:"rv/N2_W1.jpg", yaw0:0,
-    pois:[], links:[{lon:-175,lat:-14,label:"X자 계단 쪽으로",to:"AlowB1",face:155},{lon:0,lat:-14,label:"5서 쪽으로",to:"N2_W2"}] },
+    pois:[], links:[{lon:-175,lat:-14,label:"X자 계단 쪽으로",to:"AlowB1",face:175},{lon:0,lat:-14,label:"5서 쪽으로",to:"N2_W2",face:0}] },
   N2_W2:{ z:1, g:"5남 1층 (5서 쪽)", name:"5남 1층 복도 (5서 쪽) ②", sub:"5남 135B호 앞", fl:"1층", pos:[4.4,1.5], hd:270, src:"rv/N2_W2.jpg", yaw0:0,
-    pois:[], links:[{lon:-172,lat:-14,label:"5남 X자 계단 쪽으로",to:"N2_W1",face:180},{lon:0,lat:-14,label:"5서 쪽으로",to:"BlowL1",face:50}] },
+    pois:[], links:[{lon:-172,lat:-14,label:"5남 X자 계단 쪽으로",to:"N2_W1",face:180},{lon:0,lat:-14,label:"5서 쪽으로",to:"BlowL1",face:-39}] },
   BlowL1:{ z:1, g:"5남 1층 (5서 쪽)", name:"5서 X자 계단 앞", sub:"1층 · 5남 쪽", fl:"1층", pos:[1.6,1.9], hd:309, src:"rv/BlowL1.jpg", yaw0:50,   /* 50° = 5서 X자 계단, 141° = 5남 복도 */
     pois:[{t:"5서 X자 계단",lon:50,lat:10}], links:[{lon:141,lat:-14,label:"5남 쪽으로",to:"N2_W2",face:180},{lon:50,lat:-10,label:"5서 X자 계단 쪽으로",to:"BlowF1",face:2}] },
   BlowF1:{ z:1, g:"5서 X자 계단", name:"5서 X자 계단 1층 (5남 쪽)", sub:"계단 바로 앞", fl:"1층", pos:[1.5,3.0], hd:0, src:"rv/BlowF1.jpg", yaw0:2,   /* v67. 2° = 올라가는 계단, −159° 문 = BlowL1 쪽 */
-    pois:[], links:[{lon:2,lat:-8,label:"1.5층으로 올라가기",to:"BL15",face:13,k:"up"},{lon:-159,lat:-14,label:"5남 복도 쪽으로",to:"BlowL1",face:141}] },
+    pois:[], links:[{lon:2,lat:-8,label:"1.5층으로 올라가기",to:"BL15",face:13,k:"up"},{lon:-159,lat:-14,label:"5남 복도 쪽으로",to:"BlowL1",face:-108}] },
   BL15:{ z:1.5, g:"5서 X자 계단", name:"5서 X자 계단 1.5층", sub:"반층 참", fl:"1.5층", pos:[1.5,5.0], hd:347, src:"rv/BL15.jpg", yaw0:13,   /* v67. 13° 올라감 = 5서 쪽 2층(v68) / −138° 올라감 = 5남 쪽 2층(v69) / −172° 내려감 = 올라온 계단 / 141° 내려감 */
     pois:[], links:[{lon:-172,lat:-14,label:"1층으로 내려가기 (올라온 계단)",to:"BlowF1",face:180,k:"down"},{lon:13,lat:-8,label:"2층으로 올라가기 (5서 쪽)",to:"B175",face:0,k:"up"},{lon:-138,lat:-8,label:"2층으로 올라가기 (5남 쪽)",to:"BN175",face:0,k:"up"},{lon:141,lat:-14,label:"1층으로 내려가기 (오른쪽 뒤)",to:null,k:"down"}] },
   B175:{ z:1.75, g:"5서 X자 계단", name:"5서 X자 계단 1.75층", sub:"5서 2층으로 올라가는 중", fl:"1.75층", pos:[0.75,6.2], hd:0, src:"rv/B175.jpg", yaw0:0,   /* v68 */
     pois:[], links:[{lon:180,lat:-20,label:"1.5층으로 내려가기",to:"BL15",face:-172,k:"down"},{lon:0,lat:-6,label:"5서 2층으로",to:"B2",face:0,k:"up"}] },
   B2:{ z:2, g:"5서 X자 계단", name:"5서 2층", sub:"X자 계단 위 · 5서 쪽", fl:"2층", pos:[0.75,7.3], hd:0, src:"rv/B2.jpg", yaw0:0,   /* v68. 0° = 5서 2층 복도, 180° = 내려가는 계단 */
     pois:[], links:[{lon:178,lat:-22,label:"계단으로 내려가기",to:"B175",face:180,k:"down"},{lon:0,lat:-12,label:"5서 2층 복도",to:null}] },
-  BN175:{ z:1.75, g:"5서 X자 계단", name:"5서 X자 계단 1.75층 (5남 쪽)", sub:"5남 2층으로 올라가는 중", fl:"1.75층", pos:[2.25,4.0], hd:180, src:"rv/BN175.jpg", yaw0:0,   /* v69 */
-    pois:[], links:[{lon:180,lat:-20,label:"1.5층으로 내려가기",to:"BL15",face:-138,k:"down"},{lon:0,lat:-6,label:"5남 2층으로",to:"BN2",face:0,k:"up"}] },
-  BN2:{ z:2, g:"5서 X자 계단", name:"5남 2층 (5서 X자 계단 위)", sub:"5서 X자 계단 위 · 5남 쪽", fl:"2층", pos:[2.25,2.6], hd:180, src:"rv/BN2.jpg", yaw0:0,   /* v69. 0° = 5남 2층 문, 175° = 내려가는 계단 */
+  BN175:{ z:1.75, g:"5서 X자 계단", name:"5서 X자 계단 1.75층 (5남 쪽)", sub:"5남 2층으로 올라가는 중", fl:"1.75층", pos:[2.25,4.0], hd:209, src:"rv/BN175.jpg", yaw0:0,   /* v69 */
+    pois:[], links:[{lon:180,lat:-20,label:"1.5층으로 내려가기",to:"BL15",face:42,k:"down"},{lon:0,lat:-6,label:"5남 2층으로",to:"BN2",face:0,k:"up"}] },
+  BN2:{ z:2, g:"5서 X자 계단", name:"5남 2층 (5서 X자 계단 위)", sub:"5서 X자 계단 위 · 5남 쪽", fl:"2층", pos:[2.25,2.6], hd:209, src:"rv/BN2.jpg", yaw0:0,   /* v69. 0° = 5남 2층 문, 175° = 내려가는 계단 */
     pois:[], links:[{lon:175,lat:-22,label:"계단으로 내려가기",to:"BN175",face:180,k:"down"},{lon:0,lat:-12,label:"5남 2층 안으로",to:null}] },
   A175:{ z:1.75, g:"5남 X자 계단", name:"5남 X자 계단 1.75층", sub:"2층(중앙 출입구 쪽)으로 올라가는 중", fl:"1.75층", pos:[11.7,2.3], hd:77, src:"rv/A175.jpg", yaw0:13,
     pois:[], links:[{lon:180,lat:-20,label:"1.5층으로 내려가기",to:"AL1",face:0,k:"down"},{lon:13,lat:-6,label:"2층으로",to:"AupB1",face:14,k:"up"}] },
@@ -1347,11 +1348,17 @@ function arrowSVG(k){ return k==="down"
 function rvBtnHTML(node){ return PANOS[node]?`<button type="button" class="rv-btn" data-rv="${node}" aria-label="${PANOS[node].name} 로드뷰 보기">${RV_ICON}로드뷰</button>`:""; }
 {
   const RV_LOW=-32, VMIN=30;
-  /* v68: 계단 화살표 기울기. 올라감 = 끝이 위로, 내려감 = 끝이 아래로(바닥 아래로 살짝 내림).
-     화면 쪽을 향한 화살표를 같은 만큼 꺾으면 납작하게 보여서, 보는 방향과의 각도에 따라 꺾는 양을 줄임 */
-  const RV_TILT=(k,rel)=>{ if(k!=="up"&&k!=="down")return ""; const c=Math.cos(rad(rel));
-    if(k==="up"){ const w=Math.min(1,Math.max(0,(c+.5)/1.5)); return ` translateZ(6px) rotateX(${(-42*w).toFixed(1)}deg)`; }
-    const w=Math.min(1,Math.max(0,(.5-c)/1.5)); return ` translateZ(-16px) rotateX(${(22*w).toFixed(1)}deg)`; };
+  /* v70: 다음 사진으로 넘어가도 보던 방향 유지 — face(그 길로 걸어 들어갈 때 다음 사진에서의 방향) + (보던 방향 − 화살표 방향). face는 "보기 좋은 쪽"이 아니라 걸어가는 방향으로 맞춤
+     v70: 화살표를 사진 속 바닥에 고정 — 화면 가운데 원판에서 도는 방식(v59~v69)이 아니라, 그 방향 바닥 위에 원근을 맞춰 그림. 사진을 돌리면 바닥과 함께 움직임.
+     눈높이 1 기준으로 바닥(-1) 위 거리 AR0~AR1에 놓음. 올라가는 계단은 화살표 끝이 위로, 내려가는 계단은 아래로 기울어짐 */
+  const AR0=4.2, AR1=6.6, AHW=.74, ASW=.3, ANECK=1.2, ASLOPE=.3;   /* 휴대폰 세로에서도 아래 위치 지도·글줄에 가리지 않게 조금 멀리 */
+  function arrowPts(l){ const L=rad(l.lon), fx=Math.sin(L), fz=Math.cos(L), sx=Math.cos(L), sz=-Math.sin(L), dn=l.k==="down";
+    const r0=dn?3.6:AR0, r1=dn?5.1:AR1, k=dn?.75:1, sl=l.k==="up"?ASLOPE:dn?-.75:0;   /* 내려가는 계단: 가깝게 놓고 끝을 가파르게 내려 화면에서 아래를 가리키게 */
+    const P=(r,w)=>{const y=-1+(r-r0)*sl;return [fx*r+sx*w*k,y,fz*r+sz*w*k]}, n=r0+ANECK*k;
+    return [P(r0,-ASW),P(n,-ASW),P(n,-AHW),P(r1,0),P(n,AHW),P(n,ASW),P(r0,ASW)]; }
+  function projV(v){ const n=Math.hypot(v[0],v[1],v[2]), wx=v[0]/n, wy=v[1]/n, wz=v[2]/n, y=rad(yaw), p=rad(pitch());
+    const x=wx*Math.cos(y)-wz*Math.sin(y), z1=wx*Math.sin(y)+wz*Math.cos(y), yy=wy*Math.cos(p)-z1*Math.sin(p), z=wy*Math.sin(p)+z1*Math.cos(p); if(z<=.08)return null;
+    const ty=Math.tan(rad(vfov/2)),tx=ty*asp(); return [W/2*(1+x/(z*tx)),H/2*(1-yy/(z*ty))]; }
   const box=$("rvx"), cv=$("rvGl");
   let gl=null, U={}, tex=null, cur=null, ready=false, yaw=0, vfov=null, vel=0, dirty=true, W=1, H=1, raf=0, drag=false, lastFocus=null, loadId=0;
   const rad=d=>d*Math.PI/180, deg=r=>r*180/Math.PI, norm=a=>((a+180)%360+360)%360-180;
@@ -1385,7 +1392,9 @@ function rvBtnHTML(node){ return PANOS[node]?`<button type="button" class="rv-bt
       gl.uniform1f(U.yaw,rad(yaw));gl.uniform1f(U.pit,rad(pitch()));const ty=Math.tan(rad(vfov/2));gl.uniform1f(U.ty,ty);gl.uniform1f(U.tx,ty*asp());
       gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
       [...$("rvPois").children].forEach((el,i)=>{const o=cur.pois[i],s=proj(o.lon,o.lat);el.style.display=s?"":"none";if(s)el.style.transform=`translate(${s[0].toFixed(1)}px,${s[1].toFixed(1)}px) translate(-50%,-100%)`});
-      [...$("rvHots").children].forEach((el,i)=>{const l=cur.links[i],r=norm(l.lon-yaw);el.style.transform=`rotate(${r.toFixed(1)}deg) translateY(-46px)${RV_TILT(l.k,r)}`});   /* v68: 올라가는 계단은 화살표 끝이 위로, 내려가는 계단은 아래로 꺾임 */   /* v61: 바닥 화살표(v59 방식)로 되돌림 */
+      $("rvHots").setAttribute("viewBox",`0 0 ${W} ${H}`); box.dataset.yaw=yaw.toFixed(0);
+      [...$("rvHots").children].forEach((el,i)=>{ const q=arrowPts(cur.links[i]).map(projV);
+        if(q.some(v=>!v)){ el.style.display="none"; return; } el.style.display=""; el.firstChild.setAttribute("points",q.map(v=>v[0].toFixed(1)+","+v[1].toFixed(1)).join(" ")); });
       drawMini();
       dirty=false;
     }
@@ -1402,7 +1411,7 @@ function rvBtnHTML(node){ return PANOS[node]?`<button type="button" class="rv-bt
     if(fromRoute){ const steps=buildSteps(), st=steps[Math.min(state.step,steps.length-1)]; $("rvStep").textContent=`길 안내 ${state.step+1}/${steps.length} · ${st.t}`; }
     else $("rvStep").textContent=`로드뷰 둘러보기 · ${pn.fl}`;
     $("rvPois").innerHTML=pn.pois.map(o=>`<div class="rv-poi"><b>${o.t}</b><i></i></div>`).join("");
-    $("rvHots").innerHTML=pn.links.map((l,i)=>`<button type="button" class="rv-arw${l.to&&PANOS[l.to]?"":" none"}" data-i="${i}" aria-label="${l.label}"><svg viewBox="0 0 84 120"><path d="M42 4 80 58 56 58 56 116 28 116 28 58 4 58Z" fill="#fff" stroke="rgba(20,32,44,.55)" stroke-width="3" stroke-linejoin="round"/></svg></button>`).join("");
+    $("rvHots").innerHTML=pn.links.map((l,i)=>`<g class="rv-arw${l.to&&PANOS[l.to]?"":" none"}" data-i="${i}" role="button" tabindex="0" aria-label="${l.label}"><polygon points=""/></g>`).join("");
     $("rvLoad").hidden=false; $("rvLoad").textContent="사진 불러오는 중…";
     box.hidden=false; document.body.classList.add("rv-open"); size(); box.focus({preventScroll:true});
     $("rvHint").classList.remove("off"); setTimeout(()=>$("rvHint").classList.add("off"),5000);
@@ -1470,11 +1479,12 @@ function rvBtnHTML(node){ return PANOS[node]?`<button type="button" class="rv-bt
   $("rvIn").addEventListener("click",()=>{vfov=Math.max(VMIN,vfov/1.25);dirty=true});
   $("rvOut").addEventListener("click",()=>{vfov=Math.min(vmax(),vfov*1.25);dirty=true});
   $("rvFront").addEventListener("click",()=>{const from=yaw,d=norm(cur.yaw0-from),t0=performance.now();vel=0;(function st(t){const k=Math.min(1,(t-t0)/450);yaw=norm(from+d*(1-(1-k)**3));dirty=true;if(k<1)requestAnimationFrame(st)})(t0)});
+  $("rvHots").addEventListener("keydown",e=>{const b=e.target.closest(".rv-arw"); if(b&&(e.key==="Enter"||e.key===" ")){e.preventDefault();e.stopPropagation();b.dispatchEvent(new MouseEvent("click",{bubbles:true}));}});
   $("rvHots").addEventListener("click",e=>{const b=e.target.closest(".rv-arw");if(!b)return;const l=cur.links[+b.dataset.i];
-    if(l.to&&PANOS[l.to]) openRV(l.to,l.face); else toast(`${l.label}: 다음 사진은 아직 없어요`)});
+    if(l.to&&PANOS[l.to]) openRV(l.to, l.face!=null ? norm(l.face+norm(yaw-l.lon)) : norm(cur.hd+yaw-PANOS[l.to].hd)); else toast(`${l.label}: 다음 사진은 아직 없어요`)});
   const PT=new Map(); let lx=0,lt=0,pd=0,pv=0;
   const pts=()=>[...PT.values()];
-  box.addEventListener("pointerdown",e=>{if(e.target.closest("button,.rv-pick"))return;PT.set(e.pointerId,[e.clientX,e.clientY]);try{box.setPointerCapture(e.pointerId)}catch(_){}
+  box.addEventListener("pointerdown",e=>{if(e.target.closest("button,.rv-pick,.rv-arw"))return;PT.set(e.pointerId,[e.clientX,e.clientY]);try{box.setPointerCapture(e.pointerId)}catch(_){}
     if(PT.size===1){drag=true;vel=0;lx=e.clientX;lt=performance.now()} if(PT.size===2){const [a,b]=pts();pd=Math.hypot(a[0]-b[0],a[1]-b[1]);pv=vfov}});
   box.addEventListener("pointermove",e=>{if(!PT.has(e.pointerId))return;PT.set(e.pointerId,[e.clientX,e.clientY]);
     if(PT.size>=2){const [a,b]=pts(),d=Math.hypot(a[0]-b[0],a[1]-b[1]);vfov=Math.min(vmax(),Math.max(VMIN,pv*pd/Math.max(1,d)));dirty=true;return}
