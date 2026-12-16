@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!doctype html>
 <!-- 5그와트 길잡이 © 2026 제작 한결 · 무단 복제·배포 금지 --><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>5그와트 길잡이 v77</title>
+<title>5그와트 길잡이 v78</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -327,7 +327,7 @@ body.fs{overflow:hidden}
 <div class="wrap">
   <header class="head">
     <div class="brand">
-      <h1>5그와트 <span class="x2">길잡이</span> <span class="proto" title="현재 버전">v77</span></h1>
+      <h1>5그와트 <span class="x2">길잡이</span> <span class="proto" title="현재 버전">v78</span></h1>
       <p>출발할 입구를 누르고 도착지를 고르면, 입체 모형 위에 가는 길을 그려 줍니다.</p>
     </div>
     <span class="tag">초안 · 호실 범위는 예시</span>
@@ -425,7 +425,7 @@ body.fs{overflow:hidden}
   </div>
 
   <footer class="foot">
-    <span>창의융합세미나 프로젝트 A · v77 (2026-12-16)</span>
+    <span>창의융합세미나 프로젝트 A · v78 (2026-12-16)</span>
     <span>호실 범위는 예시이며 현장에서 확인한 값으로 바꿔 써야 합니다.</span>
     <span class="copy">© 2026 제작 한결 · 무단 복제·배포 금지</span>
   </footer>
@@ -437,6 +437,7 @@ body.fs{overflow:hidden}
 .rv-btn svg{width:26px;height:26px;flex:none}
 @keyframes rvGlow{0%{box-shadow:0 0 0 0 rgba(29,111,224,.7),0 4px 14px rgba(29,111,224,.45)}70%{box-shadow:0 0 0 14px rgba(29,111,224,0),0 4px 14px rgba(29,111,224,.45)}100%{box-shadow:0 4px 14px rgba(29,111,224,.45)}}
 .stage.compact .rv-btn{min-height:38px;font-size:14px}
+.rv-btn.near{animation:none;background:#1f3a6b;box-shadow:none}
 body.rv-open{overflow:hidden}
 .rvx{position:fixed;inset:0;z-index:90;background:#0d1117;color:#fff;touch-action:none;cursor:grab;font-family:var(--body);-webkit-user-select:none;user-select:none}
 .rvx:active{cursor:grabbing}
@@ -1393,7 +1394,11 @@ const RV_ICON=`<svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="6
 function arrowSVG(k){ return k==="down"
   ? `<svg viewBox="0 0 30 30"><path d="M15 26 4 14h7V4h8v10h7z" fill="#1d6fe0"/></svg>`
   : `<svg viewBox="0 0 30 30"><path d="M15 4 26 16h-7v10h-8V16H4z" fill="#1d6fe0"/></svg>`; }
-function rvBtnHTML(node){ return PANOS[node]?`<button type="button" class="rv-btn" data-rv="${node}" aria-label="${PANOS[node].name} 로드뷰 보기">${RV_ICON}로드뷰</button>`:""; }
+/* v78: 길 안내 지도 왼쪽 위 "로드뷰" 단추는 항상 보임(사용자 요청). 그 단계 자리에 사진이 있으면 그 사진(반짝임), 없으면 가장 가까운 사진(평면 거리 + 층 차이×6) */
+function rvNearest(node){ const q=NODES[node].p, zf=q[2]/H+1; let best="ENT_S",bd=Infinity;
+  for(const [k,p] of Object.entries(PANOS)){ const d=Math.hypot(p.pos[0]-q[0],p.pos[1]-q[1])+Math.abs(p.z-zf)*6; if(d<bd){bd=d;best=k} } return best; }
+function rvBtnHTML(node){ const ex=!!PANOS[node], k=ex?node:rvNearest(node);
+  return `<button type="button" class="rv-btn${ex?"":" near"}" data-rv="${k}"${ex?' data-route="1"':""} aria-label="${PANOS[k].name} 로드뷰 보기${ex?"":" (가장 가까운 사진)"}">${RV_ICON}로드뷰</button>`; }
 {
   const RV_LOW=-32, VMIN=30;
   /* v70: 다음 사진으로 넘어가도 보던 방향 유지 — face(그 길로 걸어 들어갈 때 다음 사진에서의 방향) + (보던 방향 − 화살표 방향). face는 "보기 좋은 쪽"이 아니라 걸어가는 방향으로 맞춤
@@ -1527,12 +1532,10 @@ function rvBtnHTML(node){ return PANOS[node]?`<button type="button" class="rv-bt
   $("rvPick").addEventListener("click",e=>{const t=e.target.closest("[data-k]"); if(!t)return; pickOpen(false); if(PANOS[t.dataset.k]!==cur) openRV(t.dataset.k);});
   $("rvEnter").addEventListener("click",()=>{ openRV("ENT_S"); pickOpen(true); });
   $("rvEnter2").addEventListener("click",()=>{   /* v63: 길 안내 화면에서 — 지금 단계 위치와 가장 가까운 사진에서 시작 */
-    const st=buildSteps(), q=NODES[st[Math.min(state.step,st.length-1)].node].p, zf=q[2]/H+1;
-    let best="ENT_S",bd=Infinity; for(const [k,p] of Object.entries(PANOS)){ const d=Math.hypot(p.pos[0]-q[0],p.pos[1]-q[1])+Math.abs(p.z-zf)*6; if(d<bd){bd=d;best=k} }
-    openRV(best); pickOpen(true); });
+    const st=buildSteps(); openRV(rvNearest(st[Math.min(state.step,st.length-1)].node)); pickOpen(true); });
   $("rvEnterSub").textContent=`360 사진 ${Object.keys(PANOS).length}장 · 캐릭터를 끌어 장소를 골라 보기`;
   function closeRV(){ pickOpen(false); box.hidden=true; document.body.classList.remove("rv-open"); cancelAnimationFrame(raf); raf=0; loadId++; if(lastFocus&&lastFocus.focus) try{lastFocus.focus({preventScroll:true})}catch(_){} }
-  $("scene").addEventListener("click",e=>{const b=e.target.closest(".rv-btn"); if(b) openRV(b.dataset.rv,undefined,true); const q=e.target.closest(".rv-pin"); if(q) openRV(q.dataset.rv);});
+  $("scene").addEventListener("click",e=>{const b=e.target.closest(".rv-btn"); if(b) openRV(b.dataset.rv,undefined,!!b.dataset.route); const q=e.target.closest(".rv-pin"); if(q) openRV(q.dataset.rv);});
   $("scene").addEventListener("keydown",e=>{const q=e.target.closest&&e.target.closest(".rv-pin"); if(q&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openRV(q.dataset.rv);}});
   $("rvClose").addEventListener("click",closeRV);
   $("rvIn").addEventListener("click",()=>{vfov=Math.max(VMIN,vfov/1.25);dirty=true});
