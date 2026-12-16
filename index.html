@@ -471,7 +471,11 @@ body.rv-open{overflow:hidden}
 .rvx .rv-pick .ph{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .rvx .rv-pick .ph b{flex:1;font-size:17px}
 .rvx .rv-pick .ph button{min-height:40px;padding:0 14px;border:0;border-radius:10px;background:#16202d;color:#fff;font-weight:800;cursor:pointer;font:inherit}
-.rvx .rv-pick .bigmap{max-width:560px;margin:0 auto 10px}
+.rvx .rv-pick .bigmap{position:relative;max-width:560px;margin:0 auto 10px}
+.rvx .rv-peg{position:absolute;left:4px;top:4px;width:42px;height:74px;border:0;background:none;padding:0;cursor:grab;touch-action:none;z-index:2;-webkit-user-select:none;user-select:none}
+.rvx .rv-peg svg{width:100%;height:100%;overflow:visible;pointer-events:none}
+.rvx .rv-peg.on{cursor:grabbing;filter:drop-shadow(0 10px 8px rgba(0,0,0,.35))}
+.rvx .rv-peg:focus-visible{outline:3px solid #2fd17a;border-radius:8px}
 .rvx .rv-pick .bigmap svg{display:block;width:100%;height:auto;max-height:44vh}
 .rvx .rv-pick .bigmap circle[data-k]{cursor:pointer}
 .rvx .rv-pick .grp{margin-top:8px}
@@ -489,7 +493,7 @@ body.rv-open{overflow:hidden}
 .rvx .rv-step small{flex:none;font-size:11px;opacity:.75}
 .rvx .rv-hint{position:absolute;z-index:3;left:50%;top:24%;transform:translate(-50%,-50%);padding:10px 16px;border-radius:999px;background:rgba(16,22,30,.74);font-weight:800;font-size:15px;white-space:nowrap;pointer-events:none;transition:opacity .5s}
 .rvx .rv-hint.off{opacity:0}
-.rvx .rv-toast{position:absolute;z-index:4;left:50%;bottom:calc(max(10px,env(safe-area-inset-bottom,0px)) + 150px);transform:translateX(-50%);max-width:calc(100% - 32px);padding:10px 16px;border-radius:12px;background:rgba(16,22,30,.92);font-size:14px;font-weight:800;text-align:center;transition:opacity .3s}
+.rvx .rv-toast{position:absolute;z-index:7;left:50%;bottom:calc(max(10px,env(safe-area-inset-bottom,0px)) + 150px);transform:translateX(-50%);max-width:calc(100% - 32px);padding:10px 16px;border-radius:12px;background:rgba(16,22,30,.92);font-size:14px;font-weight:800;text-align:center;transition:opacity .3s}
 .rvx .rv-toast.off{opacity:0;pointer-events:none}
 .rvx .rv-load{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.rv-btn{animation:none}.rvx .rv-hint{transition:none}}
@@ -511,7 +515,7 @@ body.rv-open{overflow:hidden}
   </div>
   <button type="button" class="rv-map" id="rvMap" aria-label="지금 위치 지도. 누르면 다른 장소 고르기"><svg id="rvMini" aria-hidden="true"></svg></button>
   <div class="rv-pick" id="rvPick" hidden role="dialog" aria-label="로드뷰 장소 고르기">
-    <div class="ph"><b></b><button type="button" id="rvPickX">닫기</button></div>
+    <div class="ph"><b>캐릭터를 끌어 파란 곳에 놓으세요</b><button type="button" id="rvPickX">닫기</button></div>
     <div class="bigmap" id="rvBig"></div>
   </div>
   <div class="rv-hint off" id="rvHint">← 끌어서 좌우로 둘러보기 →</div>
@@ -1401,11 +1405,28 @@ function rvBtnHTML(node){ return PANOS[node]?`<button type="button" class="rv-bt
   function drawMini(){ if(!cur)return; const cx=cur.pos[0]-MX0, cy=SY(cur.pos[1]);
     $("rvMini").setAttribute("viewBox",`0 0 ${MW} ${MH}`);
     $("rvMini").innerHTML=PLAN+`<path d="${fanPath(cx,cy,6,cur.hd+yaw,hf())}" fill="rgba(217,48,37,.35)" stroke="#d93025" stroke-width=".3"/><circle cx="${cx}" cy="${cy}" r="1.1" fill="#d93025" stroke="#fff" stroke-width=".4"/><text x="${MW-1}" y="2.6" font-size="2.2" font-weight="800" text-anchor="end" fill="#16202d">${cur.fl}</text>`; }
-  function drawPick(){   /* v61: 글씨 목록 없이 지도 점만. 계단 위층 사진은 1층 점에서 화살표로 올라감 */
-    const keys=Object.keys(PANOS).filter(k=>PANOS[k].z===1&&PANOS[k]!==cur);
-    $("rvBig").innerHTML=`<svg viewBox="0 0 ${MW} ${MH}" role="group" aria-label="지도에서 장소를 눌러 이동">${PLAN}`+
-      keys.map(k=>{const p=PANOS[k];return `<g data-k="${k}" role="button" aria-label="${p.name}"><circle cx="${p.pos[0]-MX0}" cy="${SY(p.pos[1])}" r="2.2" fill="transparent"/><circle cx="${p.pos[0]-MX0}" cy="${SY(p.pos[1])}" r="1.15" fill="#1d6fe0" stroke="#fff" stroke-width=".4"/></g>`}).join("")+
-      `<circle cx="${cur.pos[0]-MX0}" cy="${SY(cur.pos[1])}" r="1.3" fill="#d93025" stroke="#fff" stroke-width=".45" pointer-events="none"/></svg>`;
+  function drawPick(){   /* v62: 네이버처럼 캐릭터를 끌어 지도에 놓으면 가장 가까운 사진 자리 로드뷰. 파란 선·점 = 사진 있는 곳(1층·바깥) */
+    const keys=Object.keys(PANOS).filter(k=>PANOS[k].z===1), X=p=>p.pos[0]-MX0, Y=p=>SY(p.pos[1]);
+    const seen=new Set(); let lines="";
+    for(const k of keys) for(const l of PANOS[k].links){ const b=PANOS[l.to]; if(!b||b.z!==1)continue; const id=[k,l.to].sort().join(); if(seen.has(id))continue; seen.add(id);
+      lines+=`<line x1="${X(PANOS[k])}" y1="${Y(PANOS[k])}" x2="${X(b)}" y2="${Y(b)}" stroke="#1d6fe0" stroke-width=".8" stroke-linecap="round" opacity=".75"/>`; }
+    $("rvBig").innerHTML=`<svg viewBox="0 0 ${MW} ${MH}" role="group" aria-label="지도에서 장소를 눌러 이동">${PLAN}${lines}`+
+      keys.map(k=>{const p=PANOS[k];return `<g data-k="${k}" role="button" aria-label="${p.name}"><circle cx="${X(p)}" cy="${Y(p)}" r="2.2" fill="transparent"/><circle cx="${X(p)}" cy="${Y(p)}" r="1.05" fill="#1d6fe0" stroke="#fff" stroke-width=".4"/></g>`}).join("")+
+      `<circle cx="${X(cur)}" cy="${Y(cur)}" r="1.3" fill="#d93025" stroke="#fff" stroke-width=".45" pointer-events="none"/><circle id="rvNear" r="2.6" fill="rgba(47,209,122,.25)" stroke="#2fd17a" stroke-width=".6" visibility="hidden" pointer-events="none"/></svg>`+
+      `<button type="button" class="rv-peg" id="rvPeg" aria-label="캐릭터. 끌어서 지도에 놓으면 그 자리 로드뷰"><svg viewBox="-26 -86 52 92" aria-hidden="true">${buddy()}</svg></button>`;
+    const big=$("rvBig"), sv=big.querySelector("svg"), peg=$("rvPeg"), nearEl=$("rvNear"); let on=false;
+    const nearest=(cx,cy)=>{ const r=sv.getBoundingClientRect(); if(cx<r.left||cx>r.right||cy<r.top||cy>r.bottom) return null;
+      const pt=sv.createSVGPoint(); pt.x=cx; pt.y=cy; const q=pt.matrixTransform(sv.getScreenCTM().inverse());
+      let best=null,bd=3.5; for(const k of keys){ const d=Math.hypot(PANOS[k].pos[0]-(q.x+MX0),PANOS[k].pos[1]-(YEND+3+2.5-q.y)); if(d<bd){bd=d;best=k} } return best; };
+    const place=(cx,cy)=>{ const r=big.getBoundingClientRect(); peg.style.left=`${cx-r.left-21}px`; peg.style.top=`${cy-r.top-70}px`;   /* 발끝이 손가락 위치 */
+      const k=nearest(cx,cy); if(k){ nearEl.setAttribute("cx",X(PANOS[k])); nearEl.setAttribute("cy",Y(PANOS[k])); nearEl.setAttribute("visibility","visible"); } else nearEl.setAttribute("visibility","hidden"); return k; };
+    const reset=()=>{ on=false; peg.classList.remove("on"); peg.style.left=""; peg.style.top=""; nearEl.setAttribute("visibility","hidden"); };
+    peg.addEventListener("pointerdown",e=>{ e.preventDefault(); on=true; peg.classList.add("on"); try{peg.setPointerCapture(e.pointerId)}catch(_){} place(e.clientX,e.clientY); });
+    peg.addEventListener("pointermove",e=>{ if(on) place(e.clientX,e.clientY); });
+    peg.addEventListener("pointerup",e=>{ if(!on)return; const k=place(e.clientX,e.clientY); reset();
+      if(k){ pickOpen(false); if(PANOS[k]!==cur) openRV(k); } else toast("파란 선·점 위에 놓아 주세요"); });
+    peg.addEventListener("pointercancel",reset);
+    peg.addEventListener("click",e=>{ if(e.detail===0) toast("캐릭터를 끌어서 파란 곳에 놓거나, 파란 점을 누르세요"); });
   }
   function pickOpen(on){ $("rvPick").hidden=!on; if(on){ drawPick(); $("rvPickX").focus({preventScroll:true}); } }
   $("rvMap").addEventListener("click",()=>pickOpen(true));
