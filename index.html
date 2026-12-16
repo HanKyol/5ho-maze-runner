@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!doctype html>
 <!-- 5그와트 길잡이 © 2026 제작 한결 · 무단 복제·배포 금지 --><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>5그와트 길잡이 v81</title>
+<title>5그와트 길잡이 v82</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -342,7 +342,7 @@ body.fs{overflow:hidden}
 <div class="wrap">
   <header class="head">
     <div class="brand">
-      <h1>5그와트 <span class="x2">길잡이</span> <span class="proto" title="현재 버전">v81</span></h1>
+      <h1>5그와트 <span class="x2">길잡이</span> <span class="proto" title="현재 버전">v82</span></h1>
       <p>출발할 입구를 누르고 도착지를 고르면, 입체 모형 위에 가는 길을 그려 줍니다.</p>
     </div>
     <span class="tag">초안 · 호실 범위는 예시</span>
@@ -440,7 +440,7 @@ body.fs{overflow:hidden}
   </div>
 
   <footer class="foot">
-    <span>창의융합세미나 프로젝트 A · v81 (2026-12-16)</span>
+    <span>창의융합세미나 프로젝트 A · v82 (2026-12-16)</span>
     <span>호실 범위는 예시이며 현장에서 확인한 값으로 바꿔 써야 합니다.</span>
     <span class="copy">© 2026 제작 한결 · 무단 복제·배포 금지</span>
   </footer>
@@ -721,8 +721,21 @@ function buildSteps(){
   const out=[{t:`출발 · ${label(s)}`,d:"지금 서 있는 곳입니다.",pts:[],node:s,arms:[]}];
   const seq=shortest(s,t)||[];
   let walk=null;
+  /* v82: 한 번에 너무 멀리 걷지 않게(사용자: 5북에서 5동 끝까지 한 번에 감) — 14칸 이상 걷는 구간은 건물 가운데에서 한 번 멈춤. 앞뒤 모두 5칸 이상일 때만 */
+  const MIDS={ E_1:{n:"5동 1층 가운데",tip:"5동 가운데 입구 앞을 지납니다."}, NB_1:{n:"5북 1층 가운데"}, W_1:{n:"5서 1층 가운데"} };
+  const midName=k=>{ const f=NODES[k].fl, b=k.split("_")[0], m=MIDS[`${b}_1`]; return m?m.n.replace("1층",flName(f)):label(k); };
+  const MIDK=Object.keys(NODES).filter(k=>/^(E|NB|W)_[1-9]$/.test(k));   /* 지나가는 점이 건물 가운데 지점과 같은 자리면 그곳에서 멈춤 (입구에서 바로 이어지는 길도 가운데를 지나감) */
+  const splitMid=w=>{ const tot=plen(w.pts); if(tot<14)return w; let best=null,bd=1e9, run=0;
+    for(let i=1;i<w.pts.length;i++){ const a=w.pts[i-1], b=w.pts[i], L=dist(a,b);
+      for(const k of MIDK){ const p=NODES[k].p; if(Math.abs(dist(a,p)+dist(p,b)-L)>1e-6)continue;   /* 이 구간 직선 위에 건물 가운데 지점이 있음 */
+        const l=run+dist(a,p); if(l<5||tot-l<5)continue; const d=Math.abs(l-tot/2); if(d<bd){bd=d;best={node:k,i,p}} }
+      run+=L; }
+    if(!best)return w; const mk=MIDS[`${best.node.split("_")[0]}_1`], P0=[...w.pts.slice(0,best.i),best.p], P1=[best.p,...w.pts.slice(best.i)];
+    const dd=(x,y)=>dist(x,y)<1e-6, A=P0.filter((q,n)=>!n||!dd(q,P0[n-1])), B=P1.filter((q,n)=>!n||!dd(q,P1[n-1]));
+    out.push({t:`${midName(best.node)}까지 걷기`,d:`${w.sn||NODES[w.start].cname||label(w.start)}에서 ${midName(best.node)}까지 걸어갑니다.`,tip:best.node.endsWith("_1")&&mk.tip||"",pts:A,node:best.node,arms:[]});
+    return {...w,start:best.node,sn:midName(best.node),pts:B}; };
   const flush=()=>{ if(walk&&plen(walk.pts)<1.5){walk=null;return} /* 입구 바로 옆처럼 거의 안 걷는 구간은 단계로 안 나눔 */
-    if(walk){out.push({t:`${label(walk.end)}까지 걷기`,d:`${NODES[walk.start].cname||label(walk.start)}에서 ${label(walk.end)}까지 걸어갑니다.`,pts:walk.pts,node:walk.end,arms:[]});walk=null} };
+    if(walk){walk=splitMid(walk);out.push({t:`${label(walk.end)}까지 걷기`,d:`${walk.sn||NODES[walk.start].cname||label(walk.start)}에서 ${label(walk.end)}까지 걸어갑니다.`,pts:walk.pts,node:walk.end,arms:[]});walk=null} };
   seq.forEach((h,i)=>{
     const e=h.e, fwd=h.from===e.a, pts=fwd?e.pts:[...e.pts].reverse();
     if(e.type==="walk"){
@@ -730,7 +743,8 @@ function buildSteps(){
       const nx=seq[i+1], cn=NODES[h.to];
       if(cn.corner&&nx&&nx.e.type==="walk"&&plen(walk.pts)>1){   /* 모서리에서 한 번 멈춰 위치 보여 주기 */
         const np=NODES[nx.to], toward=np.part||PNAME[bk(partOf(np.p))];
-        out.push({t:`${cn.cname||cn.name}까지 걷기`,d:`${label(walk.start)}에서 건물이 꺾이는 모서리까지 걸어갑니다.`,tip:`여기서 꺾어 ${toward} 쪽으로 갑니다.`,pts:walk.pts,node:h.to,arms:[]});
+        walk=splitMid(walk);
+        out.push({t:`${cn.cname||cn.name}까지 걷기`,d:`${walk.sn||label(walk.start)}에서 건물이 꺾이는 모서리까지 걸어갑니다.`,tip:`여기서 꺾어 ${toward} 쪽으로 갑니다.`,pts:walk.pts,node:h.to,arms:[]});
         walk=null;
       }
       return;
