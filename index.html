@@ -1317,9 +1317,9 @@ $("bldgTabs").addEventListener("click",e=>{const b=e.target.closest("button");if
    사진 추가: rv/ 폴더에 jpg를 넣고 PANOS에 [위치 키]: {...} 한 줄 추가. 위치 키 = 길 찾기 지점 이름(ENT_S 등) ── */
 const PANOS={   /* v60. pos=평면 위치(지도 그림 좌표, 추정), hd=사진 가운데(0도)가 향한 방위(위=북 0, 동 90, 추정), fl=층, g=장소 묶음.
    links: lon=가로 방향, lat=높이(바닥은 -10~-20, 계단 위는 -4), to=이어지는 사진, face=도착해서 볼 방향, k=up/down(계단) */
-  ENT_NE:{ z:1, g:"5북", name:"5북 출입구", sub:"5호관 · 1층 바깥 (엘리베이터 쪽)", fl:"1층 바깥", pos:[XEND+1.3,YEND-0.4], hd:270, src:"rv/ENT_NE.jpg", yaw0:0,
+  ENT_NE:{ z:1, g:"5북", name:"5북 출입구", sub:"5호관 · 1층 바깥 (엘리베이터 쪽)", fl:"1층 바깥", pos:[XEND+1.3,YEND+1.5], hd:270, src:"rv/ENT_NE.jpg", yaw0:0,
     pois:[{t:"5호관 출입문",lon:0,lat:4}], links:[{lon:0,lat:-8,label:"5호관 안으로",to:"NE_IN",face:90}] },
-  NE_IN:{ z:1, g:"5북", name:"5북 출입구 안쪽", sub:"1층 · 5동 쪽을 바라봄", fl:"1층", pos:[XEND-1.3,YEND-0.4], hd:180, src:"rv/NE_IN.jpg", yaw0:0,
+  NE_IN:{ z:1, g:"5북", name:"5북 출입구 안쪽", sub:"1층 · 5동 쪽을 바라봄", fl:"1층", pos:[XEND-1.5,YEND+1.5], hd:180, src:"rv/NE_IN.jpg", yaw0:0,
     pois:[{t:"5동 쪽",lon:0,lat:3}], links:[{lon:-93,lat:-10,label:"밖으로",to:"ENT_NE",face:180},{lon:0,lat:-12,label:"5동 쪽으로",to:"E4",face:168}] },
   ENT_S:{ z:1, g:"5남 1층", name:"5남 가운데 입구 (시계탑)", sub:"5호관 · 1층 바깥", fl:"1층 바깥", pos:[21.5,-1.3], hd:0, src:"rv/ENT_S.jpg", yaw0:0,
     pois:[{t:"5호관 출입문",lon:5,lat:4}], links:[{lon:5,lat:-8,label:"5호관 안으로",to:"S_IN",face:5}] },
@@ -1495,26 +1495,30 @@ function rvBtnHTML(node){ const ex=!!PANOS[node], k=ex?node:rvNearest(node);
   function planSVG(){ const b=(x0,y0,x1,y1)=>`<rect x="${x0-MX0}" y="${SY(y1)-0}" width="${x1-x0}" height="${y1-y0}"/>`;
     return `<g fill="#e3e8ef" stroke="#8b9097" stroke-width=".25">${b(0,0,XEND,3)}${b(XEND-3,3,XEND,YEND)}${b(3,YEND,XEND,YEND+3)}${b(0,3,3,YEND)}</g>`+
       `<rect x="${8.6-MX0}" y="${SY(3)}" width="3.8" height="3" fill="#2f6db5" opacity=".35"/><rect x="${0-MX0}" y="${SY(6.6)}" width="3" height="3.2" fill="#cf7410" opacity=".4"/>`+
-      `<g font-size="2.1" font-weight="800" fill="#586377" text-anchor="middle"><text x="${XEND/2-MX0}" y="${SY(YEND+1.1)}">5북</text><text x="${29-MX0}" y="${SY(5.6)}">5남</text><text x="${1.5-MX0}" y="${SY(11.5)}">5서</text><text x="${XEND-1.5-MX0}" y="${SY(11.5)}">5동</text><text x="${10.5-MX0}" y="${SY(-1.4)}" font-size="1.6" fill="#2f6db5">X자 계단</text><text x="${6.4-MX0}" y="${SY(4.6)}" font-size="1.6" fill="#cf7410">X자 계단</text></g>`+
+      `<g font-size="2.1" font-weight="800" fill="#586377" text-anchor="middle" stroke="#fff" stroke-width=".55" paint-order="stroke"><text x="${XEND/2-MX0}" y="${SY(YEND+1.1)}">5북</text><text x="${29-MX0}" y="${SY(5.6)}">5남</text><text x="${1.5-MX0}" y="${SY(11.5)}">5서</text><text x="${XEND-1.5-MX0}" y="${SY(11.5)}">5동</text><text x="${10.5-MX0}" y="${SY(-1.4)}" font-size="1.6" fill="#2f6db5">X자 계단</text><text x="${6.4-MX0}" y="${SY(4.6)}" font-size="1.6" fill="#cf7410">X자 계단</text></g>`+
       `<line x1="${3-MX0}" y1="${SY(YEND+3)}" x2="${3-MX0}" y2="${SY(YEND)}" stroke="#16202d" stroke-width=".6"/>`; }
   const PLAN=planSVG();
+  /* v78: 1층 사진은 지도에 그릴 때 복도 가운데 줄에 맞춤(선이 삐뚤빼뚤하지 않게). 바깥 사진·계단 사진은 그대로 */
+  function dp(p){ let [x,y]=p.pos; if(p.z!==1) return [x,y];
+    const inN=x>=0&&x<=XEND&&y>=0&&y<2.9, inE=x>=XEND-3&&x<=XEND&&y>=0&&y<=YEND+3, inNB=x>=0&&x<=XEND&&y>=YEND&&y<=YEND+3, inW=x>=0&&x<=3&&y>=0&&y<=YEND+3;
+    if(inN) y=1.5; if(inNB) y=YEND+1.5; if(inE) x=XEND-1.5; if(inW) x=1.5; return [x,y]; }
   function fanPath(cx,cy,r,hdeg,fov){ const a0=rad(hdeg-fov/2-90),a1=rad(hdeg+fov/2-90); return `M${cx} ${cy} L${(cx+r*Math.cos(a0)).toFixed(2)} ${(cy+r*Math.sin(a0)).toFixed(2)} A${r} ${r} 0 0 1 ${(cx+r*Math.cos(a1)).toFixed(2)} ${(cy+r*Math.sin(a1)).toFixed(2)}Z`; }
-  function drawMini(){ if(!cur)return; const cx=cur.pos[0]-MX0, cy=SY(cur.pos[1]);
+  function drawMini(){ if(!cur)return; const cp=dp(cur), cx=cp[0]-MX0, cy=SY(cp[1]);
     $("rvMini").setAttribute("viewBox",`0 0 ${MW} ${MH}`);
     $("rvMini").innerHTML=PLAN+`<path d="${fanPath(cx,cy,6,cur.hd+yaw,hf())}" fill="rgba(217,48,37,.35)" stroke="#d93025" stroke-width=".3"/><circle cx="${cx}" cy="${cy}" r="1.1" fill="#d93025" stroke="#fff" stroke-width=".4"/><text x="${MW-1}" y="2.6" font-size="2.2" font-weight="800" text-anchor="end" fill="#16202d">${cur.fl}</text>`; }
-  function drawPick(){   /* v64: 사진이 많아져도 감당되게 점 없이 가는 파란 선(이어진 1층·바깥 사진끼리)만. 캐릭터를 놓거나 지도를 누르면 가장 가까운 사진 */
-    const keys=Object.keys(PANOS).filter(k=>PANOS[k].z===1), X=p=>p.pos[0]-MX0, Y=p=>SY(p.pos[1]);
+  function drawPick(){   /* v64: 사진이 많아져도 감당되게 점 없이 파란 선(이어진 1층·바깥 사진끼리)만. v78: 굵게(흰 테두리) + 복도 가운데 줄에 맞춤. 캐릭터를 놓거나 지도를 누르면 가장 가까운 사진 */
+    const keys=Object.keys(PANOS).filter(k=>PANOS[k].z===1), X=p=>dp(p)[0]-MX0, Y=p=>SY(dp(p)[1]);
     const seen=new Set(), linked=new Set(); let lines="";
     for(const k of keys) for(const l of PANOS[k].links){ const b=PANOS[l.to]; if(!b||b.z!==1)continue; linked.add(k); linked.add(l.to); const id=[k,l.to].sort().join(); if(seen.has(id))continue; seen.add(id);
       lines+=`<line x1="${X(PANOS[k])}" y1="${Y(PANOS[k])}" x2="${X(b)}" y2="${Y(b)}"/>`; }
     const lone=keys.filter(k=>!linked.has(k)).map(k=>`<circle cx="${X(PANOS[k])}" cy="${Y(PANOS[k])}" r=".35" fill="#1d6fe0"/>`).join("");   /* 혼자 떨어진 사진만 아주 작은 점 */
-    $("rvBig").innerHTML=`<svg viewBox="0 0 ${MW} ${MH}" role="group" aria-label="지도에서 파란 선을 누르거나 캐릭터를 놓아 이동">${PLAN}<g stroke="#1d6fe0" stroke-width=".55" stroke-linecap="round" opacity=".9">${lines}</g>${lone}`+
-      `<circle cx="${X(cur)}" cy="${Y(cur)}" r=".85" fill="#d93025" stroke="#fff" stroke-width=".3" pointer-events="none"/><circle id="rvNear" r="1.5" fill="rgba(47,209,122,.25)" stroke="#2fd17a" stroke-width=".4" visibility="hidden" pointer-events="none"/></svg>`+
+    $("rvBig").innerHTML=`<svg viewBox="0 0 ${MW} ${MH}" role="group" aria-label="지도에서 파란 선을 누르거나 캐릭터를 놓아 이동">${PLAN}<g stroke="#fff" stroke-width="1.9" stroke-linecap="round">${lines}</g><g stroke="#1d6fe0" stroke-width="1.15" stroke-linecap="round">${lines}</g>${PLAN.slice(PLAN.indexOf('<g font-size'),PLAN.indexOf('</g>',PLAN.indexOf('<g font-size'))+4)}${lone}`+
+      `<circle cx="${X(cur)}" cy="${Y(cur)}" r="1.25" fill="#d93025" stroke="#fff" stroke-width=".4" pointer-events="none"/><circle id="rvNear" r="1.9" fill="rgba(47,209,122,.25)" stroke="#2fd17a" stroke-width=".4" visibility="hidden" pointer-events="none"/></svg>`+
       `<button type="button" class="rv-peg" id="rvPeg" aria-label="캐릭터. 끌어서 지도에 놓으면 그 자리 로드뷰"><svg viewBox="-26 -86 52 92" aria-hidden="true">${buddy()}</svg></button>`;
     const big=$("rvBig"), sv=big.querySelector("svg"), peg=$("rvPeg"), nearEl=$("rvNear"); let on=false;
     const nearest=(cx,cy)=>{ const r=sv.getBoundingClientRect(); if(cx<r.left||cx>r.right||cy<r.top||cy>r.bottom) return null;
       const pt=sv.createSVGPoint(); pt.x=cx; pt.y=cy; const q=pt.matrixTransform(sv.getScreenCTM().inverse());
-      let best=null,bd=2.5; for(const k of keys){ const d=Math.hypot(PANOS[k].pos[0]-(q.x+MX0),PANOS[k].pos[1]-(YEND+3+2.5-q.y)); if(d<bd){bd=d;best=k} } return best; };
+      let best=null,bd=2.5; for(const k of keys){ const d=Math.hypot(dp(PANOS[k])[0]-(q.x+MX0),dp(PANOS[k])[1]-(YEND+3+2.5-q.y)); if(d<bd){bd=d;best=k} } return best; };
     const place=(cx,cy)=>{ const r=big.getBoundingClientRect(); peg.style.left=`${cx-r.left-21}px`; peg.style.top=`${cy-r.top-70}px`;   /* 발끝이 손가락 위치 */
       const k=nearest(cx,cy); if(k){ nearEl.setAttribute("cx",X(PANOS[k])); nearEl.setAttribute("cy",Y(PANOS[k])); nearEl.setAttribute("visibility","visible"); } else nearEl.setAttribute("visibility","hidden"); return k; };
     const reset=()=>{ on=false; peg.classList.remove("on"); peg.style.left=""; peg.style.top=""; nearEl.setAttribute("visibility","hidden"); };
