@@ -335,6 +335,7 @@ body.fs{overflow:hidden}
 
 
   <section class="panel mapview" id="mapView" aria-label="5호관 전체 보기">
+    <button type="button" class="rv-enter big" id="rvEnter"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="6" r="3.2" fill="#fff"/><path d="M9.5 21v-7.2a3.5 3.5 0 0 1 7 0V21" fill="#fff"/><ellipse cx="13" cy="21.5" rx="10" ry="3" fill="none" stroke="#fff" stroke-width="1.8"/></svg><div>로드뷰로 둘러보기<span id="rvEnterSub">360 사진으로 장소를 골라 바로 보기</span></div></button>
     <div class="route-head"><h2>어느 입구에서 출발하나요?</h2><span class="sum">초록 번호(입구)를 누르거나 아래 단추를 고르세요</span></div>
     <div class="sat-wrap">
       <div class="sat" id="sat">
@@ -366,7 +367,6 @@ body.fs{overflow:hidden}
       <button type="button" class="enter-btn ent" data-ent="ENT_E"><i>3</i>5동 가운데 입구<span>5동 한가운데</span></button>
       <button type="button" class="enter-btn ent" data-ent="ENT_NE"><i>4</i>5북 출입구<span>엘리베이터 쪽</span></button>
     </div>
-    <button type="button" class="rv-enter" id="rvEnter"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="6" r="3.2" fill="#fff"/><path d="M9.5 21v-7.2a3.5 3.5 0 0 1 7 0V21" fill="#fff"/><ellipse cx="13" cy="21.5" rx="10" ry="3" fill="none" stroke="#fff" stroke-width="1.8"/></svg><div>로드뷰로 둘러보기<span id="rvEnterSub">360 사진으로 장소를 골라 바로 보기</span></div></button>
     <div class="sat-cap"><span>위성사진 출처: 네이버 지도 (수업용 캡처)</span><span>초록 번호: 입구 4곳(출발지) · 5서 ↔ 5북 통로 없음 · 엘리베이터는 5동·5북 모서리에 1대</span></div>
   </section>
 
@@ -419,6 +419,7 @@ body.fs{overflow:hidden}
       <button type="submit">찾기</button>
     </form>
     <p class="msg" id="msg" hidden></p>
+    <button type="button" class="rv-enter" id="rvEnter2"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="6" r="3.2" fill="#fff"/><path d="M9.5 21v-7.2a3.5 3.5 0 0 1 7 0V21" fill="#fff"/><ellipse cx="13" cy="21.5" rx="10" ry="3" fill="none" stroke="#fff" stroke-width="1.8"/></svg><div>로드뷰로 둘러보기<span id="rvEnterSub2">지금 위치와 가까운 곳부터</span></div></button>
   </section>
 
   </div>
@@ -487,6 +488,7 @@ body.rv-open{overflow:hidden}
 .rv-pin{cursor:pointer} .rv-pin:focus{outline:none} .rv-pin:focus-visible circle:first-child{stroke:#2fd17a;stroke-width:5}
 .rv-enter{width:100%;display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 14px;border:0;border-radius:12px;background:#1d6fe0;color:#fff;font-weight:800;font-size:16px;cursor:pointer;text-align:left;box-shadow:0 4px 14px rgba(29,111,224,.35)}
 .rv-enter svg{width:30px;height:30px;flex:none}
+.rv-enter.big{min-height:84px;padding:14px 18px;font-size:22px;border-radius:14px} .rv-enter.big svg{width:44px;height:44px} .rv-enter.big span{font-size:14px}
 .rv-enter span{display:block;font-weight:600;font-size:13px;opacity:.92}
 .rvx .rv-step{position:absolute;z-index:3;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;min-height:46px;padding:6px 12px;border-radius:12px;background:rgba(16,22,30,.8);font-size:14px}
 .rvx .rv-step b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1315,7 +1317,9 @@ const PANOS={   /* v60. pos=평면 위치(지도 그림 좌표, 추정), hd=사�
   AlowF1:{ z:1, g:"5남 X자 계단", name:"5남 X자 계단 앞", sub:"1층 · 중앙 출입구 쪽", fl:"1층", pos:[13.0,0.8], hd:270, src:"rv/AlowF1.jpg", yaw0:0,
     pois:[{t:"5남 X자 계단",lon:0,lat:12}], links:[{lon:-170,lat:-14,label:"입구 쪽으로",to:"S_W3",face:-176},{lon:0,lat:-4,label:"계단 올라가기 (1.5층)",to:"AL1",k:"up"}] },
   AL1:{ z:1.5, g:"5남 X자 계단", name:"5남 X자 계단 1.5층", sub:"반층 참", fl:"1.5층", pos:[10.5,1.5], hd:270, src:"rv/AL1.jpg", yaw0:0,
-    pois:[], links:[{lon:-151,lat:-18,label:"1층으로 내려가기",to:"AlowF1",face:-170,k:"down"},{lon:178,lat:-4,label:"2층 (중앙 출입구 쪽 5남)",to:"A175",face:13,k:"up"},{lon:0,lat:-4,label:"2층 (5서 쪽 5남)",to:null,k:"up"}] },
+    pois:[], links:[{lon:-151,lat:-18,label:"1층으로 내려가기",to:"AlowF1",face:-170,k:"down"},{lon:178,lat:-4,label:"2층 (중앙 출입구 쪽 5남)",to:"A175",face:13,k:"up"},{lon:0,lat:-4,label:"2층 (5서 쪽 5남)",to:null,k:"up"},{lon:22,lat:-18,label:"1층으로 내려가기 (5서 쪽 5남)",to:"AlowB125",face:-140,k:"down"}] },
+  AlowB125:{ z:1.25, g:"5남 X자 계단", name:"5남 X자 계단 1.25층", sub:"5서 쪽 5남 1층으로 내려가는 계단", fl:"1.25층", pos:[9.3,2.2], hd:75, src:"rv/AlowB125.jpg", yaw0:0,   /* v63: 정면 = 1.5층 반층 참 쪽(올라감), 왼쪽 뒤 = 5서 쪽 5남 1층(내려감) */
+    pois:[], links:[{lon:0,lat:-10,label:"1.5층으로 올라가기",to:"AL1",face:-160,k:"up"},{lon:-140,lat:-20,label:"1층으로 (5서 쪽 5남)",to:null,k:"down"}] },
   A175:{ z:1.75, g:"5남 X자 계단", name:"5남 X자 계단 1.75층", sub:"2층(중앙 출입구 쪽)으로 올라가는 중", fl:"1.75층", pos:[11.7,2.3], hd:77, src:"rv/A175.jpg", yaw0:13,
     pois:[], links:[{lon:180,lat:-20,label:"1.5층으로 내려가기",to:"AL1",face:0,k:"down"},{lon:13,lat:-6,label:"2층으로",to:"AupB1",face:14,k:"up"}] },
   AupB1:{ z:2, g:"5남 X자 계단", name:"5남 2층", sub:"X자 계단 위 · 중앙 출입구 쪽", fl:"2층", pos:[12.9,2.2], hd:76, src:"rv/AupB1.jpg", yaw0:14,
@@ -1433,7 +1437,11 @@ function rvBtnHTML(node){ return PANOS[node]?`<button type="button" class="rv-bt
   $("rvPickX").addEventListener("click",()=>pickOpen(false));
   $("rvPick").addEventListener("click",e=>{const t=e.target.closest("[data-k]"); if(!t)return; pickOpen(false); if(PANOS[t.dataset.k]!==cur) openRV(t.dataset.k);});
   $("rvEnter").addEventListener("click",()=>{ openRV("ENT_S"); pickOpen(true); });
-  $("rvEnterSub").textContent=`360 사진 ${Object.keys(PANOS).length}장 · 장소를 골라 바로 보기`;
+  $("rvEnter2").addEventListener("click",()=>{   /* v63: 길 안내 화면에서 — 지금 단계 위치와 가장 가까운 사진에서 시작 */
+    const st=buildSteps(), q=NODES[st[Math.min(state.step,st.length-1)].node].p, zf=q[2]/H+1;
+    let best="ENT_S",bd=Infinity; for(const [k,p] of Object.entries(PANOS)){ const d=Math.hypot(p.pos[0]-q[0],p.pos[1]-q[1])+Math.abs(p.z-zf)*6; if(d<bd){bd=d;best=k} }
+    openRV(best); pickOpen(true); });
+  $("rvEnterSub").textContent=`360 사진 ${Object.keys(PANOS).length}장 · 캐릭터를 끌어 장소를 골라 보기`;
   function closeRV(){ pickOpen(false); box.hidden=true; document.body.classList.remove("rv-open"); cancelAnimationFrame(raf); raf=0; loadId++; if(lastFocus&&lastFocus.focus) try{lastFocus.focus({preventScroll:true})}catch(_){} }
   $("scene").addEventListener("click",e=>{const b=e.target.closest(".rv-btn"); if(b) openRV(b.dataset.rv,undefined,true); const q=e.target.closest(".rv-pin"); if(q) openRV(q.dataset.rv);});
   $("scene").addEventListener("keydown",e=>{const q=e.target.closest&&e.target.closest(".rv-pin"); if(q&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openRV(q.dataset.rv);}});
