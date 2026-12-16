@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!doctype html>
 <!-- 5그와트 길잡이 © 2026 제작 한결 · 무단 복제·배포 금지 --><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>5그와트 길잡이 v82</title>
+<title>5그와트 길잡이 v83</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -110,22 +110,13 @@ svg text{font-family:var(--body)}
 .marker{transition:transform .45s ease}
 .buddy{animation:bob 1.2s ease-in-out infinite}
 /* v81: 현위치 캐릭터 = 안뇽이 (사용자가 준 그림에서 배경만 지워 그대로 씀, 다시 그리지 않음). 제자리에서 달리는 모습(다음 단계 쪽으로 몸을 기울이고 통통 뜀 + 뒤로 먼지·속도선) */
-.any{animation:anyIdle 1.2s ease-in-out infinite}
-.any.run{animation:anyRun .46s ease-in-out infinite}
-.any.joy{animation:anyJoy .9s ease-in-out infinite}
-@keyframes anyIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-@keyframes anyRun{0%,50%,100%{transform:translateY(0) rotate(9deg) scale(1.05,.94)}25%{transform:translateY(-11px) rotate(12deg) scale(.97,1.04)}75%{transform:translateY(-11px) rotate(6deg) scale(.97,1.04)}}
-@keyframes anyJoy{0%,60%,100%{transform:translateY(0) scale(1.05,.95)}30%{transform:translateY(-16px) scale(.97,1.04)}}
-.any-sh{animation:anySh .23s ease-in-out infinite alternate} .any-sh.joy{animation:anyShJ .9s ease-in-out infinite} .any-sh.idle{animation:none}
-@keyframes anySh{from{transform:scale(1)}to{transform:scale(.74)}}
-@keyframes anyShJ{0%,60%,100%{transform:scale(1)}30%{transform:scale(.62)}}
-.any-sp{animation:anySp .46s linear infinite}
-@keyframes anySp{0%{transform:translateX(4px);opacity:0}35%{opacity:.85}100%{transform:translateX(-10px);opacity:0}}
-.any-du{transform-box:fill-box;transform-origin:center;animation:anyDu .46s ease-out infinite;opacity:0}
-.any-du.b{animation-delay:.23s}
-@keyframes anyDu{0%{transform:translate(0,0) scale(.35);opacity:.8}100%{transform:translate(-9px,-5px) scale(1.25);opacity:0}}
+/* v83: 흔들림 없앰(사용자: "너무 역동적으로 흔들려서 신경 쓰임, 달리는 폼으로 하고 흔들리는 건 그만") — 움직임 없이 멈춘 자세만.
+   run = 다음 단계 쪽으로 몸을 앞으로 기울인 달리는 자세 + 뒤쪽 속도선(고정), joy·idle = 그냥 서 있음 */
+.any.run{transform:rotate(9deg)}
+.any-sp{opacity:.75}
+.any-du{opacity:.5}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-@media (prefers-reduced-motion:reduce){.marker{transition:none}.buddy{animation:none}.any,.any-sh,.any-sp,.any-du{animation:none!important}.any.run{transform:rotate(8deg)}.any-du{opacity:0}}
+@media (prefers-reduced-motion:reduce){.marker{transition:none}.buddy{animation:none}}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);padding:8px 12px 10px}
 .legend i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
 
@@ -342,7 +333,7 @@ body.fs{overflow:hidden}
 <div class="wrap">
   <header class="head">
     <div class="brand">
-      <h1>5그와트 <span class="x2">길잡이</span> <span class="proto" title="현재 버전">v82</span></h1>
+      <h1>5그와트 <span class="x2">길잡이</span> <span class="proto" title="현재 버전">v83</span></h1>
       <p>출발할 입구를 누르고 도착지를 고르면, 입체 모형 위에 가는 길을 그려 줍니다.</p>
     </div>
     <span class="tag">초안 · 호실 범위는 예시</span>
@@ -440,7 +431,7 @@ body.fs{overflow:hidden}
   </div>
 
   <footer class="foot">
-    <span>창의융합세미나 프로젝트 A · v82 (2026-12-16)</span>
+    <span>창의융합세미나 프로젝트 A · v83 (2026-12-16)</span>
     <span>호실 범위는 예시이며 현장에서 확인한 값으로 바꿔 써야 합니다.</span>
     <span class="copy">© 2026 제작 한결 · 무단 복제·배포 금지</span>
   </footer>
@@ -729,8 +720,18 @@ function buildSteps(){
     for(let i=1;i<w.pts.length;i++){ const a=w.pts[i-1], b=w.pts[i], L=dist(a,b);
       for(const k of MIDK){ const p=NODES[k].p; if(Math.abs(dist(a,p)+dist(p,b)-L)>1e-6)continue;   /* 이 구간 직선 위에 건물 가운데 지점이 있음 */
         const l=run+dist(a,p); if(l<5||tot-l<5)continue; const d=Math.abs(l-tot/2); if(d<bd){bd=d;best={node:k,i,p}} }
+      /* v83: 5남 복도에서 시계탑 앞(가로 TX)을 지나가면 그곳도 멈출 자리 (사용자: 5동에서 5남 X자 계단까지 갈 때 시계탑에서 한 번 멈춤) */
+      const TX=(TOWER.x0+TOWER.x1)/2;
+      if(a[1]<3&&b[1]<3&&Math.abs(a[2]-b[2])<1e-6&&(a[0]-TX)*(b[0]-TX)<0&&Math.abs(a[0]-TX)>.3&&Math.abs(b[0]-TX)>.3){
+        const t=(TX-a[0])/(b[0]-a[0]), p=[TX,a[1]+(b[1]-a[1])*t,a[2]], l=run+dist(a,p);
+        if(l>=5&&tot-l>=5){ const d=Math.abs(l-tot/2); if(d<bd){bd=d;best={node:"TOWER",fl:Math.round(a[2]/H)+1,i,p}} } }
       run+=L; }
-    if(!best)return w; const mk=MIDS[`${best.node.split("_")[0]}_1`], P0=[...w.pts.slice(0,best.i),best.p], P1=[best.p,...w.pts.slice(best.i)];
+    if(!best)return w;
+    if(best.node==="TOWER"){ const nm=`5남 ${flName(best.fl)} 시계탑 앞`, P0=[...w.pts.slice(0,best.i),best.p], P1=[best.p,...w.pts.slice(best.i)];
+      const tk=`TW_${best.fl}`; NODES[tk]={ p:[best.p[0],0.7,best.p[2]], name:nm, part:"5남", fl:best.fl, corner:false };   /* 멈춤 자리(시계탑 앞). 이어진 길이 없어 길 찾기에는 영향 없음 */
+      out.push({t:`${nm}까지 걷기`,d:`${w.sn||NODES[w.start].cname||label(w.start)}에서 ${nm}까지 걸어갑니다.`,tip:best.fl===1?"5남 가운데 입구(시계탑) 앞을 지납니다.":"",pts:P0,node:tk,arms:[]});
+      return {...w,start:tk,sn:nm,pts:P1}; }
+    const mk=MIDS[`${best.node.split("_")[0]}_1`], P0=[...w.pts.slice(0,best.i),best.p], P1=[best.p,...w.pts.slice(best.i)];
     const dd=(x,y)=>dist(x,y)<1e-6, A=P0.filter((q,n)=>!n||!dd(q,P0[n-1])), B=P1.filter((q,n)=>!n||!dd(q,P1[n-1]));
     out.push({t:`${midName(best.node)}까지 걷기`,d:`${w.sn||NODES[w.start].cname||label(w.start)}에서 ${midName(best.node)}까지 걸어갑니다.`,tip:best.node.endsWith("_1")&&mk.tip||"",pts:A,node:best.node,arms:[]});
     return {...w,start:best.node,sn:midName(best.node),pts:B}; };
