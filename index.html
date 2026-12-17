@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!doctype html>
 <!-- 5그와트 길잡이 © 2026 제작 한결 · 무단 복제·배포 금지 --><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>5그와트 길잡이 v86</title>
+<title>5그와트 길잡이 v85</title>
 <meta name="claude:search" content="5그와트 길잡이는 인하대학교 5호관 실내 길 안내 웹앱입니다. 출발할 입구나 실내 위치와 도착할 건물·층을 고르면 입체 지도 위에 가는 길을 단계별로 보여 주고, 360도 사진 로드뷰로 주변을 둘러볼 수 있습니다. 위성사진과 입구 사진 카드, 종이 모형 느낌의 입체 그림으로 된 캠퍼스 건물 길찾기 지도입니다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -762,13 +762,9 @@ const SN = { A:"5남 X자 계단", B:"5서 X자 계단" };
 const zOf = f => (f-1)*H;
 const NODES = {}, EDGES = [], PLACES = [];
 
-/* v86 (사용자 2026-12-17): 5서 X자 계단 1.5층에서 5서 1층으로 내려가는 계단은 실제로 없음 → 그 갈래를 지움(STAIR_T의 from:2).
-   그러면 5서 1층으로 가는 길이 하나도 없어, 5서 1층은 출발·도착지에서 뺌 (가는 길을 알게 되면 여기서 빼고 길을 이을 것) */
-const NO_PLACE = new Set(["W_1"]);
 /* 파트 × 층 = 출발/도착지 */
 for (const pt of PARTS) for (let f=1; f<=NF; f++) {
   const k=`${pt.id}_${f}`, r=RANGES[k];
-  if(NO_PLACE.has(k)) continue;
   NODES[k]={ p:[pt.c[0],pt.c[1],zOf(f)], name:`${pt.name} ${f}층`, part:pt.name, fl:f, lo:r?r[0]:null, hi:r?r[1]:null };
   PLACES.push(k);
 }
@@ -788,7 +784,7 @@ const STAIR_T = {
     { id:"upB",  part:"up",  side:"N1", end:[12.8,2.2], via:[[11.4,2.2,.5],[12.4,2.2,1]] } ] },
   B: { land:[1.5,5.0], arms:[
     { id:"lowL", part:"low", side:"N2", end:[0.75,3.0], via:[[0.75,3.4,0],[0.75,4.2,.5]], walkVia:[0.75,1.5] },
-    { id:"lowR", part:"low", side:"W",  end:[2.25,7.0], via:[[2.25,6.6,0],[2.25,5.8,.5]], from:2 },   /* v86: 1층↔1.5층 사이에는 이 갈래(5서 1층 쪽 아래 계단)가 없음. 2층부터 */
+    { id:"lowR", part:"low", side:"W",  end:[2.25,7.0], via:[[2.25,6.6,0],[2.25,5.8,.5]] },
     { id:"upL",  part:"up",  side:"W",  end:[0.75,7.0], via:[[0.75,5.8,.5],[0.75,6.6,1]] },
     { id:"upR",  part:"up",  side:"N2", end:[2.25,3.0], via:[[2.25,4.2,.5],[2.25,3.4,1]], walkVia:[2.25,1.5] } ] }
 };
@@ -803,7 +799,6 @@ for (let g=1; g<NF; g++) {           /* g층 ↔ g+1층 사이 계단 */
     const L=`${st}L${g}`;
     NODES[L]={ p:[T.land[0],T.land[1],z+H/2], name:`${SN[st]} ${g}.5층`, gap:g };
     for (const a of T.arms) {
-      if(a.from&&g<a.from) continue;   /* v86: 그 층 사이에는 없는 갈래 */
       const fl = a.part==="low"?g:g+1, ez=zOf(fl);
       const E=`${st}${a.id}${g}`;
       NODES[E]={ p:[a.end[0],a.end[1],ez], name:`${SN[st]} ${SIDE_LBL[st][a.side]} 쪽 ${fl}층 입구` };
@@ -967,7 +962,7 @@ function buildSteps0(){   /* v83 그대로 (길·단계 비교 기준). 화면�
       else if(e.part==="up"&&!up&&nx.e.part==="up"&&nextUp)
         tip=`계단을 거치지 않고는 ${uf} 반대편으로 건너갈 수 없습니다. ${mid}에서 ${nx.e.side} 쪽 위 계단으로 다시 올라갑니다.`;
       else
-        tip=`여기서 ${e.st==="B"&&e.g===1?"세":"네"} 갈래로 나뉩니다. 다음은 ${nx.e.side} 쪽 ${nx.e.part==="up"?"위":"아래"} 계단입니다.`;
+        tip=`여기서 네 갈래로 나뉩니다. 다음은 ${nx.e.side} 쪽 ${nx.e.part==="up"?"위":"아래"} 계단입니다.`;
     }
     out.push({t:t1,d:d1,tip,pts:ptsC,node:h.to,arms:[e.arm]});
   });
@@ -1304,7 +1299,7 @@ function scene(steps){
       const C=(st,arm,k)=>({col:`var(--${st==="A"?"a":"b"})`,op:(used.has(`${st}${gp}-${arm}`)?1:(any?.45:.3))*k});
       if(kB){
         let c=C("B","upL",kB);  g+=flightY(5.8,6.6,.2,1.3,zm,zt,c.col,c.op);
-        if(gp>1){ c=C("B","lowR",kB); g+=flightY(6.6,5.8,1.7,2.8,za,zm,c.col,c.op); }   /* v86: 5서 1층으로 내려가는 계단은 없음 */
+        c=C("B","lowR",kB);     g+=flightY(6.6,5.8,1.7,2.8,za,zm,c.col,c.op);
         g+=(gp===1?wallY(0,3,5.0,za,H/2):"")+plate(.05,2.95,4.2,5.8,zm,.22,"var(--b-land)",(any?.97:.4)*kB);
         LL+=txt([3.15,5.0,zm-.1],`${gp}.5층`,"t-land","start","var(--b)",(any?1:.45)*kB);
         c=C("B","lowL",kB);     g+=flightY(3.4,4.2,.2,1.3,za,zm,c.col,c.op);
@@ -1413,7 +1408,7 @@ function scene(steps){
 }
 
 /* ───────── 화면 (v84: 고정 화면 — 첫 화면 / 실내 출발 / 기록 / 길 안내) ───────── */
-const VER="v86", VDATE="2026-12-17";   /* v85: "반층 참" 말을 "1.5층"처럼 층 숫자로 (사용자: 참은 알아듣기 어려움) */   /* 버전 표기: 탭 제목(<title>)과 하단 첫 줄 두 곳 (v84: 제목 옆 배지 삭제) */
+const VER="v85", VDATE="2026-12-17";   /* v85: "반층 참" 말을 "1.5층"처럼 층 숫자로 (사용자: 참은 알아듣기 어려움) */   /* 버전 표기: 탭 제목(<title>)과 하단 첫 줄 두 곳 (v84: 제목 옆 배지 삭제) */
 const BGRP=[["e","5동"],["w","5서"],["n","5남"],["nb","5북"]];
 const bgOf=k=>{const p=k.split("_")[0];return p==="E"?"e":p==="W"?"w":p==="NB"?"nb":"n"};
 const ENT_NO={ENT_S:1,ENT_SE:2,ENT_E:3,ENT_NE:4};
