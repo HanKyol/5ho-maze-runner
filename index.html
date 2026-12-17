@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!doctype html>
 <!-- 5그와트 길잡이 © 2026 제작 한결 · 무단 복제·배포 금지 --><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>5그와트 길잡이 v84</title>
+<title>5그와트 길잡이 v85</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -795,7 +795,7 @@ for (let g=1; g<NF; g++) {           /* g층 ↔ g+1층 사이 계단 */
   const z=zOf(g);
   for (const [st,T] of Object.entries(STAIR_T)) {
     const L=`${st}L${g}`;
-    NODES[L]={ p:[T.land[0],T.land[1],z+H/2], name:`${SN[st]} ${g}.5층 반층 참`, gap:g };
+    NODES[L]={ p:[T.land[0],T.land[1],z+H/2], name:`${SN[st]} ${g}.5층`, gap:g };
     for (const a of T.arms) {
       const fl = a.part==="low"?g:g+1, ez=zOf(fl);
       const E=`${st}${a.id}${g}`;
@@ -943,24 +943,24 @@ function buildSteps0(){   /* v83 그대로 (길·단계 비교 기준). 화면�
     }
     if(e.type==="plain"){
       const up2=fwd, lf2=flName(e.g), uf2=flName(e.g+1);
-      out.push({t:`${e.lbl}으로 ${up2?uf2+" 올라가기":(e.g===0?"지하로":lf2)+" 내려가기"}`,d:`${e.lbl}을 ${up2?"올라":"내려"}가면 ${NODES[h.to].pl||label(h.to)}입니다.`,tip:e.turn?(up2?"북쪽으로 반층 올라가 참에서 돌아, 남쪽으로 다시 올라갑니다.":"북쪽으로 반층 내려가 참에서 돌아, 남쪽으로 다시 내려갑니다."):"",pts:ptsC,node:h.to,arms:[e.arm]});
+      out.push({t:`${e.lbl}으로 ${up2?uf2+" 올라가기":(e.g===0?"지하로":lf2)+" 내려가기"}`,d:`${e.lbl}을 ${up2?"올라":"내려"}가면 ${NODES[h.to].pl||label(h.to)}입니다.`,tip:e.turn?(up2?`북쪽으로 ${e.g===0?"지하와 1층 사이":e.g+".5층"}까지 올라가 돌아서, 남쪽으로 다시 올라갑니다.`:`북쪽으로 ${e.g===0?"지하와 1층 사이":e.g+".5층"}까지 내려가 돌아서, 남쪽으로 다시 내려갑니다.`):"",pts:ptsC,node:h.to,arms:[e.arm]});
       return;
     }
     const up=fwd, S=SN[e.st], g=e.g, lf=`${g}층`, uf=`${g+1}층`, mid=`${g}.5층`;
     let t1,d1;
-    if(e.part==="low"&&up){t1=`${S} ${e.side} 쪽 아래 계단 → 반층 참`;d1=`${S}의 ${e.side} 쪽 아래 계단을 올라 ${mid} 반층 참에 섭니다.`}
-    else if(e.part==="up"&&up){t1=`반층 참 → ${e.side} 쪽 위 계단 → ${uf}`;d1=`반층 참에서 ${e.side} 쪽 위 계단으로 올라가면 ${e.dest} ${uf}입니다.`}
-    else if(e.part==="up"){t1=`${S} ${e.side} 쪽 위 계단 → 반층 참`;d1=`${S}의 ${e.side} 쪽 위 계단으로 ${mid} 반층 참까지 내려갑니다.`}
-    else {t1=`반층 참 → ${e.side} 쪽 아래 계단 → ${lf}`;d1=`반층 참에서 ${e.side} 쪽 아래 계단으로 내려가면 ${e.dest} ${lf}입니다.`}
+    if(e.part==="low"&&up){t1=`${S} ${e.side} 쪽 아래 계단 → ${mid}`;d1=`${S}의 ${e.side} 쪽 아래 계단을 올라 ${mid}에 섭니다.`}
+    else if(e.part==="up"&&up){t1=`${mid} → ${e.side} 쪽 위 계단 → ${uf}`;d1=`${mid}에서 ${e.side} 쪽 위 계단으로 올라가면 ${e.dest} ${uf}입니다.`}
+    else if(e.part==="up"){t1=`${S} ${e.side} 쪽 위 계단 → ${mid}`;d1=`${S}의 ${e.side} 쪽 위 계단으로 ${mid}까지 내려갑니다.`}
+    else {t1=`${mid} → ${e.side} 쪽 아래 계단 → ${lf}`;d1=`${mid}에서 ${e.side} 쪽 아래 계단으로 내려가면 ${e.dest} ${lf}입니다.`}
     const nx=seq[i+1]; let tip="";
     if(nx&&nx.e.type==="stair"&&NODES[h.to].gap){
       const nextUp=nx.from===nx.e.a;
       if(e.part==="low"&&up&&nx.e.part==="low"&&!nextUp)
-        tip=`계단을 거치지 않고는 ${lf} 반대편으로 건너갈 수 없습니다. 반층 올라온 뒤 ${nx.e.side} 쪽 아래 계단으로 반층 내려갑니다.`;
+        tip=`계단을 거치지 않고는 ${lf} 반대편으로 건너갈 수 없습니다. ${mid}에서 ${nx.e.side} 쪽 아래 계단으로 다시 ${lf}으로 내려갑니다.`;
       else if(e.part==="up"&&!up&&nx.e.part==="up"&&nextUp)
-        tip=`계단을 거치지 않고는 ${uf} 반대편으로 건너갈 수 없습니다. 반층 내려온 뒤 ${nx.e.side} 쪽 위 계단으로 다시 올라갑니다.`;
+        tip=`계단을 거치지 않고는 ${uf} 반대편으로 건너갈 수 없습니다. ${mid}에서 ${nx.e.side} 쪽 위 계단으로 다시 올라갑니다.`;
       else
-        tip=`참에서 네 갈래로 나뉩니다. 다음은 ${nx.e.side} 쪽 ${nx.e.part==="up"?"위":"아래"} 계단입니다.`;
+        tip=`여기서 네 갈래로 나뉩니다. 다음은 ${nx.e.side} 쪽 ${nx.e.part==="up"?"위":"아래"} 계단입니다.`;
     }
     out.push({t:t1,d:d1,tip,pts:ptsC,node:h.to,arms:[e.arm]});
   });
@@ -1406,7 +1406,7 @@ function scene(steps){
 }
 
 /* ───────── 화면 (v84: 고정 화면 — 첫 화면 / 실내 출발 / 기록 / 길 안내) ───────── */
-const VER="v84", VDATE="2026-12-17";   /* 버전 표기: 탭 제목(<title>)과 하단 첫 줄 두 곳 (v84: 제목 옆 배지 삭제) */
+const VER="v85", VDATE="2026-12-17";   /* v85: "반층 참" 말을 "1.5층"처럼 층 숫자로 (사용자: 참은 알아듣기 어려움) */   /* 버전 표기: 탭 제목(<title>)과 하단 첫 줄 두 곳 (v84: 제목 옆 배지 삭제) */
 const BGRP=[["e","5동"],["w","5서"],["n","5남"],["nb","5북"]];
 const bgOf=k=>{const p=k.split("_")[0];return p==="E"?"e":p==="W"?"w":p==="NB"?"nb":"n"};
 const ENT_NO={ENT_S:1,ENT_SE:2,ENT_E:3,ENT_NE:4};
@@ -1749,7 +1749,7 @@ const PANOS={   /* v60. pos=평면 위치(지도 그림 좌표, 추정), hd=사�
     pois:[{t:"5호관 출입문",lon:-12,lat:4}], links:[{lon:-12,lat:-8,label:"5호관 안으로",to:"E3",face:-116}] },
   AlowF1:{ z:1, g:"5남 X자 계단", name:"5남 X자 계단 앞", sub:"1층 · 중앙 출입구 쪽", fl:"1층", pos:[13.0,0.8], hd:270, src:"rv/AlowF1.jpg", yaw0:0,
     pois:[{t:"5남 X자 계단",lon:0,lat:12}], links:[{lon:-170,lat:-14,label:"입구 쪽으로",to:"S_W3",face:-176},{lon:0,lat:-4,label:"계단 올라가기 (1.5층)",to:"AL1",face:0,k:"up"}] },
-  AL1:{ z:1.5, g:"5남 X자 계단", name:"5남 X자 계단 1.5층", sub:"반층 참", fl:"1.5층", pos:[10.5,1.5], hd:270, src:"rv/AL1.jpg", yaw0:0,
+  AL1:{ z:1.5, g:"5남 X자 계단", name:"5남 X자 계단 1.5층", sub:"1층과 2층 사이", fl:"1.5층", pos:[10.5,1.5], hd:270, src:"rv/AL1.jpg", yaw0:0,
     pois:[], links:[{lon:-151,lat:-18,label:"1층으로 내려가기",to:"AlowF1",face:-170,k:"down"},{lon:178,lat:-4,label:"2층 (중앙 출입구 쪽 5남)",to:"A175",face:13,k:"up"},{lon:0,lat:-4,label:"2층 (5서 쪽 5남)",to:"A175W",face:-165,k:"up"},{lon:22,lat:-18,label:"1층으로 내려가기 (5서 쪽 5남)",to:"AlowB125",face:-140,k:"down"}] },
   AlowB125:{ z:1.25, g:"5남 X자 계단", name:"5남 X자 계단 1.25층", sub:"5서 쪽 5남 1층으로 내려가는 계단", fl:"1.25층", pos:[9.3,2.2], hd:75, src:"rv/AlowB125.jpg", yaw0:0,   /* v63: 정면 = 1.5층 반층 참 쪽(올라감), 왼쪽 뒤 = 5서 쪽 5남 1층(내려감) */
     pois:[], links:[{lon:0,lat:-10,label:"1.5층으로 올라가기",to:"AL1",face:-160,k:"up"},{lon:-140,lat:-20,label:"1층으로 (5서 쪽 5남)",to:"AlowB1",face:-5,k:"down"}] },
@@ -1763,7 +1763,7 @@ const PANOS={   /* v60. pos=평면 위치(지도 그림 좌표, 추정), hd=사�
     pois:[{t:"5서 X자 계단",lon:50,lat:10}], links:[{lon:141,lat:-14,label:"5남 쪽으로",to:"N2_W2",face:180},{lon:50,lat:-10,label:"5서 X자 계단 쪽으로",to:"BlowF1",face:2}] },
   BlowF1:{ z:1, g:"5서 X자 계단", name:"5서 X자 계단 1층 (5남 쪽)", sub:"계단 바로 앞", fl:"1층", pos:[1.5,3.0], hd:0, src:"rv/BlowF1.jpg", yaw0:2,   /* v67. 2° = 올라가는 계단, −159° 문 = BlowL1 쪽 */
     pois:[], links:[{lon:2,lat:-8,label:"1.5층으로 올라가기",to:"BL15",face:13,k:"up"},{lon:-159,lat:-14,label:"5남 복도 쪽으로",to:"BlowL1",face:-108}] },
-  BL15:{ z:1.5, g:"5서 X자 계단", name:"5서 X자 계단 1.5층", sub:"반층 참", fl:"1.5층", pos:[1.5,5.0], hd:347, src:"rv/BL15.jpg", yaw0:13,   /* v67. 13° 올라감 = 5서 쪽 2층(v68) / −138° 올라감 = 5남 쪽 2층(v69) / −172° 내려감 = 올라온 계단 / 141° 내려감은 v72에서 사용자 요청으로 화살표 삭제 */
+  BL15:{ z:1.5, g:"5서 X자 계단", name:"5서 X자 계단 1.5층", sub:"1층과 2층 사이", fl:"1.5층", pos:[1.5,5.0], hd:347, src:"rv/BL15.jpg", yaw0:13,   /* v67. 13° 올라감 = 5서 쪽 2층(v68) / −138° 올라감 = 5남 쪽 2층(v69) / −172° 내려감 = 올라온 계단 / 141° 내려감은 v72에서 사용자 요청으로 화살표 삭제 */
     pois:[], links:[{lon:-172,lat:-14,label:"1층으로 내려가기 (올라온 계단)",to:"BlowF1",face:180,k:"down"},{lon:13,lat:-8,label:"2층으로 올라가기 (5서 쪽)",to:"B175",face:0,k:"up"},{lon:-138,lat:-8,label:"2층으로 올라가기 (5남 쪽)",to:"BN175",face:0,k:"up"}] },
   B175:{ z:1.75, g:"5서 X자 계단", name:"5서 X자 계단 1.75층", sub:"5서 2층으로 올라가는 중", fl:"1.75층", pos:[0.75,6.2], hd:0, src:"rv/B175.jpg", yaw0:0,   /* v68 */
     pois:[], links:[{lon:180,lat:-20,label:"1.5층으로 내려가기",to:"BL15",face:-172,k:"down"},{lon:0,lat:-6,label:"5서 2층으로",to:"B2",face:0,k:"up"}] },
