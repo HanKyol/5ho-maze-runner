@@ -684,7 +684,8 @@ body{padding:0!important;margin:0;overflow:hidden}
 .rvx.split .rv-close{width:40px;height:40px}
 .rvx.split .rv-zoom{top:auto;bottom:34px}
 .rvx.split .rv-zoom button{width:40px;height:40px}
-.rvx.split #rvFront,.rvx.split .rv-map,.rvx.split .rv-with{display:none}
+.rvx.split #rvFront,.rvx.split .rv-with{display:none}
+.rvx.split .rv-map{left:8px;bottom:8px;padding:3px 4px 2px;border-radius:9px} .rvx.split .rv-map svg{width:72px}   /* v84: 2단에서도 작은 위치·방향 지도 (누르면 캐릭터 끌어 장소 고르기) */
 .rvx.split .rv-copy{left:auto;right:10px;bottom:8px}
 .rvx.split .rv-place{padding:6px 12px 7px} .rvx.split .rv-place b{font-size:15px} .rvx.split .rv-place span{font-size:12px}
 .rvx.split .rv-toast{bottom:40px}
@@ -1376,7 +1377,7 @@ function scene(steps){
   if(ptOp(...NODES[pS].p)&&vis(nf(pS))) g+=pin(NODES[pS].p,"출발","var(--muted)");
   if(ptOp(...NODES[pT].p)&&vis(nf(pT))) g+=pin(NODES[pT].p,"도착","var(--route)");
   /* v68: 입체 지도 위 로드뷰 표시(파란 사람)는 사용자 요청으로 없앰 — 로드뷰는 "로드뷰로 둘러보기"·단계 "로드뷰" 단추로 들어감 */
-  const np_=NODES[steps[state.step].node].p, here=ptOp(np_[0],np_[1])>0;
+  const np_=state.rvAt||NODES[steps[state.step].node].p, here=ptOp(np_[0],np_[1])>0;
   let [mx,my]=P(...np_);
   if(here&&!state.manual){track(mx,my-(state.view==="map"?210:105));}
   const hv=vis(Math.floor(np_[2]/H+1e-6)+1)&&vis(Math.ceil(np_[2]/H-1e-6)+1);   /* 캐릭터가 숨긴 층에 있으면 흐리게 */
@@ -1524,7 +1525,7 @@ function render(){
   }
   RV.sync();
 }
-function go(f,t){ state.manual=null;state.mapK=state.view==="map"?state.mapK:null;state.back=false;state.from=f;state.to=t;state.step=0;state.saved=null;$("msg").hidden=true;addRouteFloors();render(); }
+function go(f,t){ state.rvAt=null; state.manual=null;state.mapK=state.view==="map"?state.mapK:null;state.back=false;state.from=f;state.to=t;state.step=0;state.saved=null;$("msg").hidden=true;addRouteFloors();render(); }
 function startGuide(f,t){   /* 기록·실내 출발에서 길 안내 화면으로 (첫 화면 입구는 enterEnt의 빨려 들어가는 전환) */
   showScr("guide"); state.view="all"; state.mapK=null; state.zr=null; state.floors=new Set([1,2]); toPick(false,true); go(f,t);
   const d=$("detail"); d.classList.remove("arrive"); void d.offsetWidth; if(!RM) d.classList.add("arrive");
@@ -1541,9 +1542,9 @@ $("searchForm").addEventListener("submit",e=>{
   if(k){toPick(false,true);go(state.from,k);return}
   msg.textContent=roomMsg(n); msg.hidden=false;
 });
-$("prev").addEventListener("click",()=>{state.manual=null;state.mapK=state.view==="map"?null:state.mapK;state.step--;render()});
-$("next").addEventListener("click",()=>{state.manual=null;state.mapK=state.view==="map"?null:state.mapK;state.step++;render()});
-$("arrPrev").addEventListener("click",()=>{state.manual=null;state.step--;render()});
+$("prev").addEventListener("click",()=>{if(RV.walk&&RV.walk(-1))return;state.rvAt=null;state.manual=null;state.mapK=state.view==="map"?null:state.mapK;state.step--;render()});
+$("next").addEventListener("click",()=>{if(RV.walk&&RV.walk(1))return;state.rvAt=null;state.manual=null;state.mapK=state.view==="map"?null:state.mapK;state.step++;render()});
+$("arrPrev").addEventListener("click",()=>{if(RV.walk&&RV.walk(-1))return;state.rvAt=null;state.manual=null;state.step--;render()});
 $("revBtn").addEventListener("click",()=>{ state.slide="in-r"; go(state.to,state.from); });
 $("arrHome").addEventListener("click",()=>backToMap());
 $("arrHist").addEventListener("click",()=>showScr("hist"));
@@ -1923,26 +1924,65 @@ function rvBtnHTML(node){ const ex=!!PANOS[node], k=ex?node:rvNearest(node);
     peg.addEventListener("pointerdown",e=>{ e.preventDefault(); on=true; peg.classList.add("on"); try{peg.setPointerCapture(e.pointerId)}catch(_){} place(e.clientX,e.clientY); });
     peg.addEventListener("pointermove",e=>{ if(on) place(e.clientX,e.clientY); });
     peg.addEventListener("pointerup",e=>{ if(!on)return; const k=place(e.clientX,e.clientY); reset();
-      if(k){ pickOpen(false); if(PANOS[k]!==cur) openRV(k); } else toast("파란 선 위에 놓아 주세요"); });
+      if(k){ pickOpen(false); if(PANOS[k]!==cur) openRV(k); rvOnPano(k); } else toast("파란 선 위에 놓아 주세요"); });
     peg.addEventListener("pointercancel",reset);
-    sv.addEventListener("click",e=>{ const k=nearest(e.clientX,e.clientY); if(k){ pickOpen(false); if(PANOS[k]!==cur) openRV(k); } else toast("파란 선 위를 누르거나 캐릭터를 놓아 주세요"); });
+    sv.addEventListener("click",e=>{ const k=nearest(e.clientX,e.clientY); if(k){ pickOpen(false); if(PANOS[k]!==cur) openRV(k); rvOnPano(k); } else toast("파란 선 위를 누르거나 캐릭터를 놓아 주세요"); });
     peg.addEventListener("click",e=>{ if(e.detail===0) toast("캐릭터를 끌어서 파란 선 위에 놓거나, 파란 선을 누르세요"); });
   }
-  function pickOpen(on){ $("rvPick").hidden=!on; if(on){ drawPick(); $("rvPickX").focus({preventScroll:true}); } }
-  $("rvMap").addEventListener("click",()=>pickOpen(true));
+  /* v84: 2단에서도 왼쪽 아래 작은 위치 지도 → 누르면 사진을 크게 펴고 캐릭터 끌어 장소 고르기, 닫거나 고르면 다시 2단 */
+  let pickWasSplit=false;
+  function pickOpen(on){ $("rvPick").hidden=!on; if(on){ drawPick(); $("rvPickX").focus({preventScroll:true}); } else if(pickWasSplit){ pickWasSplit=false; setMode("split"); } }
+  $("rvMap").addEventListener("click",()=>{ pickWasSplit=box.classList.contains("split"); if(pickWasSplit) setMode("only"); pickOpen(true); });
   $("rvPickX").addEventListener("click",()=>pickOpen(false));
-  $("rvPick").addEventListener("click",e=>{const t=e.target.closest("[data-k]"); if(!t)return; pickOpen(false); if(PANOS[t.dataset.k]!==cur) openRV(t.dataset.k);});
-  function closeRV(){ pickOpen(false); box.hidden=true; document.body.classList.remove("rv-open"); setMode("only",true); cancelAnimationFrame(raf); raf=0; loadId++; if(lastFocus&&lastFocus.focus) try{lastFocus.focus({preventScroll:true})}catch(_){} }
+  $("rvPick").addEventListener("click",e=>{const t=e.target.closest("[data-k]"); if(!t)return; pickOpen(false); if(PANOS[t.dataset.k]!==cur) openRV(t.dataset.k); rvOnPano(t.dataset.k);});
+  function closeRV(){ pickWasSplit=false; pickOpen(false); box.hidden=true; rvIdx=-1; if(state.rvAt){ state.rvAt=null; requestAnimationFrame(()=>render()); } document.body.classList.remove("rv-open"); setMode("only",true); cancelAnimationFrame(raf); raf=0; loadId++; if(lastFocus&&lastFocus.focus) try{lastFocus.focus({preventScroll:true})}catch(_){} }
   /* v84: 로드뷰 = 2단(위 사진 / 가운데 지도 / 아래 단계)이 기본. 사진 칸 ✕ = 길 안내로, 지도 칸 ✕ = 로드뷰만, 로드뷰만의 "지도·설명 같이 보기" = 2단으로 */
   let rvStep=-1;
   function setMode(m,quiet){ const sp=m==="split"; box.classList.toggle("split",sp); document.body.classList.toggle("rv-split",sp); box.setAttribute("aria-modal",String(!sp)); $("mapX").hidden=!sp;
     if(!quiet){ size(); requestAnimationFrame(()=>render()); } }
   $("rvWith").addEventListener("click",()=>{ rvStep=state.step; setMode("split"); });
   $("mapX").addEventListener("click",()=>setMode("only"));
-  RV={ isOpen:()=>!box.hidden, close:()=>{ if(!box.hidden) closeRV(); },
+  /* 2단에서 이전/다음: 가는 길 위에 있는 사진을 하나도 건너뛰지 않고 차례로 보여 주고, 지도 캐릭터도 그 사진 자리로 조금씩 옮김.
+     멈출 곳 = 길 위 사진(길에서 1.3칸 안, 출발·도착 입구의 바깥 사진 포함) + 사진이 없는 단계 끝 */
+  let RS=null, rvIdx=-1;
+  function rvSeq(){ const key=`${state.from}|${state.to}|${state.back?1:0}`; if(RS&&RS.key===key) return RS; rvIdx=-1;
+    const st=buildSteps(), segs=[], ends=[]; let s=0;
+    st.forEach(x=>{ for(let j=1;j<x.pts.length;j++){ const a=x.pts[j-1],b=x.pts[j],L=dist(a,b); if(L<1e-6)continue; segs.push({a,b,s0:s,L}); s+=L; } ends.push(s); });
+    const tot=s, first=st[0].node, last=st[st.length-1].node, stops=[], hd=g=>Math.atan2(g.b[0]-g.a[0],g.b[1]-g.a[1])*180/Math.PI;
+    if(segs.length) for(const [k,pn] of Object.entries(PANOS)){ const q=[pn.pos[0],pn.pos[1],zOf(pn.z)];   /* 이 블록의 H는 화면 높이라 층 높이는 zOf로 */ let best=null;
+      if(k===first) best={s:0,p:NODES[k].p,g:segs[0]}; else if(k===last) best={s:tot,p:NODES[k].p,g:segs[segs.length-1]};
+      else for(const g of segs){ const dx=g.b[0]-g.a[0],dy=g.b[1]-g.a[1],dz=(g.b[2]-g.a[2])*1.5, L2=dx*dx+dy*dy+dz*dz;
+        let t=L2?((q[0]-g.a[0])*dx+(q[1]-g.a[1])*dy+(q[2]-g.a[2])*1.5*dz)/L2:0; t=Math.max(0,Math.min(1,t));
+        const p=[g.a[0]+dx*t,g.a[1]+dy*t,g.a[2]+(g.b[2]-g.a[2])*t], d=Math.hypot(p[0]-q[0],p[1]-q[1],(p[2]-q[2])*1.5);
+        if(d<1.3&&(!best||d<best.d)) best={s:g.s0+g.L*t,p,g,d}; }
+      if(best) stops.push({k,s:best.s,p:best.p,hd:hd(best.g)}); }
+    { /* 사진 위치는 추정이라 길에서 조금 떨어져 빠지는 사진이 있음 → 길 위 두 사진이 화살표로 바로 이어지지 않으면, 그 사이를 잇는 사진(최대 2장)을 끼워 넣음 */
+      const ps=stops.slice().sort((a,b)=>a.s-b.s), nb=k=>(PANOS[k].links||[]).map(l=>l.to).filter(t=>t&&PANOS[t]), add=[];
+      const lerp=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+      for(let n=1;n<ps.length;n++){ const A=ps[n-1],B=ps[n]; if(nb(A.k).includes(B.k))continue;
+        const prev={[A.k]:null}; let q=[A.k], found=false;
+        for(let d=0;d<3&&!found;d++){ const nq=[]; for(const x of q) for(const y of nb(x)) if(!(y in prev)){ prev[y]=x; if(y===B.k)found=true; nq.push(y); } q=nq; }
+        if(!found)continue; const path=[]; for(let y=prev[B.k];y&&y!==A.k;y=prev[y]) path.unshift(y);
+        if(!path.length||path.some(k=>ps.some(o=>o.k===k)||segProj(PANOS[k].pos,A.p,B.p).d>3))continue;
+        const h=Math.hypot(B.p[0]-A.p[0],B.p[1]-A.p[1])>.05?Math.atan2(B.p[0]-A.p[0],B.p[1]-A.p[1])*180/Math.PI:B.hd;
+        path.forEach((k,m)=>{ const t=(m+1)/(path.length+1); add.push({k,s:A.s+(B.s-A.s)*t,p:lerp(A.p,B.p,t),hd:h}); }); }
+      stops.push(...add); }
+    stops.forEach(o=>{ o.i=ends.findIndex(e=>o.s<=e+1e-6); if(o.i<0)o.i=st.length-1; });
+    ends.forEach((e,i)=>{ if(!stops.some(o=>o.k&&Math.abs(o.s-e)<1)) stops.push({i,s:e}); });
+    stops.sort((a,b)=>a.s-b.s||(a.k?0:1)-(b.k?0:1)||a.i-b.i);
+    return RS={key,stops}; }
+  function rvGo(o){ rvStep=o.i; state.step=o.i; state.rvAt=o.k?o.p:null; state.manual=null;
+    if(o.k&&PANOS[o.k]!==cur) openRV(o.k,norm(o.hd-PANOS[o.k].hd)); render(); }
+  function rvLocate(S){ if(state.rvAt){ const j=S.findIndex(o=>o.p===state.rvAt); if(j>=0) return j; }   /* 지도 캐릭터가 서 있는 사진 자리부터 */
+    const j=S.findIndex(o=>!o.k&&o.i===state.step); if(j>=0) return j; let r=0; S.forEach((o,n)=>{ if(o.i<=state.step) r=n; }); return r; }
+  function rvWalk(dir){ if(box.hidden||!box.classList.contains("split")) return false; const S=rvSeq().stops; if(!S.length) return false;
+    if(rvIdx<0||rvIdx>=S.length) rvIdx=rvLocate(S); const j=rvIdx+dir; if(j<0||j>=S.length) return false; rvIdx=j; rvGo(S[j]); return true; }
+  function rvOnPano(k){ if(box.hidden||!box.classList.contains("split")) return; const S=rvSeq().stops, j=S.findIndex(o=>o.k===k);
+    if(j<0){ rvIdx=-1; return; } rvIdx=j; rvStep=S[j].i; state.step=S[j].i; state.rvAt=S[j].p; render(); }
+  RV={ isOpen:()=>!box.hidden, close:()=>{ if(!box.hidden) closeRV(); }, walk:rvWalk,
     sync:()=>{ if(box.hidden||!box.classList.contains("split")||rvStep===state.step) return; rvStep=state.step;   /* 2단에서 이전/다음을 누르면 사진도 그 단계 자리로 */
       const st=buildSteps(), nd=st[Math.min(state.step,st.length-1)].node, k=PANOS[nd]?nd:rvNearest(nd); if(PANOS[k]!==cur) openRV(k); } };
-  $("scene").addEventListener("click",e=>{const b=e.target.closest(".rv-btn"); if(b){ openRV(b.dataset.rv,undefined,!!b.dataset.route); rvStep=state.step; setMode("split"); } const q=e.target.closest(".rv-pin"); if(q) openRV(q.dataset.rv);});
+  $("scene").addEventListener("click",e=>{const b=e.target.closest(".rv-btn"); if(b){ openRV(b.dataset.rv,undefined,!!b.dataset.route); rvStep=state.step; setMode("split"); rvOnPano(b.dataset.rv); } const q=e.target.closest(".rv-pin"); if(q) openRV(q.dataset.rv);});
   $("scene").addEventListener("keydown",e=>{const q=e.target.closest&&e.target.closest(".rv-pin"); if(q&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openRV(q.dataset.rv);}});
   $("rvClose").addEventListener("click",closeRV);
   $("rvIn").addEventListener("click",()=>{vfov=Math.max(VMIN,vfov/1.25);dirty=true});
@@ -1950,7 +1990,7 @@ function rvBtnHTML(node){ const ex=!!PANOS[node], k=ex?node:rvNearest(node);
   $("rvFront").addEventListener("click",()=>{const from=yaw,d=norm(cur.yaw0-from),t0=performance.now();vel=0;(function st(t){const k=Math.min(1,(t-t0)/450);yaw=norm(from+d*(1-(1-k)**3));dirty=true;if(k<1)requestAnimationFrame(st)})(t0)});
   $("rvHots").addEventListener("keydown",e=>{const b=e.target.closest(".rv-arw"); if(b&&(e.key==="Enter"||e.key===" ")){e.preventDefault();e.stopPropagation();b.dispatchEvent(new MouseEvent("click",{bubbles:true}));}});
   $("rvHots").addEventListener("click",e=>{const b=e.target.closest(".rv-arw");if(!b)return;const l=cur.links[+b.dataset.i];
-    if(l.to&&PANOS[l.to]) openRV(l.to, l.face!=null ? norm(l.face+norm(yaw-l.lon)) : norm(cur.hd+yaw-PANOS[l.to].hd)); else toast(`${l.label}: 다음 사진은 아직 없어요`)});
+    if(l.to&&PANOS[l.to]){ openRV(l.to, l.face!=null ? norm(l.face+norm(yaw-l.lon)) : norm(cur.hd+yaw-PANOS[l.to].hd)); rvOnPano(l.to); } else toast(`${l.label}: 다음 사진은 아직 없어요`)});
   const PT=new Map(); let lx=0,lt=0,pd=0,pv=0;
   const pts=()=>[...PT.values()];
   box.addEventListener("pointerdown",e=>{if(e.target.closest("button,.rv-pick,.rv-arw"))return;PT.set(e.pointerId,[e.clientX,e.clientY]);try{box.setPointerCapture(e.pointerId)}catch(_){}
